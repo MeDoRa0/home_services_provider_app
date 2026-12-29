@@ -1,0 +1,29 @@
+# Local configuration and secrets
+env.json
+
+# Editors
+.idea/
+*.iml
+
+# Flutter and Dart
+.dart_tool/
+.flutter-plugins-dependencies
+/build/
+coverage/
+
+# Android: local files and files that Flutter regenerates
+.gradle/
+.kotlin/
+.cxx/
+local.properties
+gradlew
+gradlew.bat
+gradle-wrapper.jar
+GeneratedPluginRegistrant.java
+
+# Android signing
+key.properties
+*.jks
+*.keystore
+
+*.log
