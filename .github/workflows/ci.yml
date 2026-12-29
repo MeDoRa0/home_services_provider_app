@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# The app reads shared code from ../home_services_app, so every job checks out both repositories side by side.
+defaults:
+  run:
+    working-directory: home_services_provider_app
+
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: home_services_provider_app
+      - uses: actions/checkout@v7
+        with:
+          repository: MeDoRa0/home_services_app
+          path: home_services_app
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.4
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test
+
+  android-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: home_services_provider_app
+      - uses: actions/checkout@v7
+        with:
+          repository: MeDoRa0/home_services_app
+          path: home_services_app
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.4
+          cache: true
+      - run: flutter build apk --debug --dart-define-from-file=env.example.json
+
+  ios-build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: home_services_provider_app
+      - uses: actions/checkout@v7
+        with:
+          repository: MeDoRa0/home_services_app
+          path: home_services_app
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.4
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter build ios --release --no-codesign --dart-define-from-file=env.example.json

@@ -21,6 +21,8 @@ flutter run --dart-define-from-file=env.json
 
 ## Checks
 
+CI runs the same commands, plus an iOS build without code signing.
+
 ```bash
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze
