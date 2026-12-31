@@ -523,6 +523,252 @@ abstract class ProviderLocalizations {
   /// In ar, this message translates to:
   /// **'رد الفني'**
   String get reviewReply;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notificationsTitle;
+
+  /// No description provided for @requestsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد طلبات مناسبة الآن'**
+  String get requestsEmpty;
+
+  /// No description provided for @requestsEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيصلك إشعار عند وصول طلب يطابق تخصصاتك ومناطقك.'**
+  String get requestsEmptyHint;
+
+  /// No description provided for @requestUnknownCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة منزلية'**
+  String get requestUnknownCategory;
+
+  /// No description provided for @requestHasMyOffer.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسلت عرضًا'**
+  String get requestHasMyOffer;
+
+  /// No description provided for @requestWindowValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{date}، من {from} إلى {to}'**
+  String requestWindowValue(String date, String from, String to);
+
+  /// No description provided for @requestDetailsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الطلب'**
+  String get requestDetailsTitle;
+
+  /// No description provided for @requestDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف المشكلة'**
+  String get requestDescription;
+
+  /// No description provided for @requestWindow.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد المطلوب'**
+  String get requestWindow;
+
+  /// No description provided for @requestCustomer.
+  ///
+  /// In ar, this message translates to:
+  /// **'العميل'**
+  String get requestCustomer;
+
+  /// No description provided for @requestAddress.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان'**
+  String get requestAddress;
+
+  /// No description provided for @requestPhotos.
+  ///
+  /// In ar, this message translates to:
+  /// **'صور المشكلة'**
+  String get requestPhotos;
+
+  /// No description provided for @requestBookedWithMe.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الطلب محجوز معك. ستجده في «حجوزاتي».'**
+  String get requestBookedWithMe;
+
+  /// No description provided for @requestGone.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الطلب لم يعد متاحًا'**
+  String get requestGone;
+
+  /// No description provided for @requestGoneHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربما حُجز مع فني آخر، أو أُلغي، أو انتهى موعده.'**
+  String get requestGoneHint;
+
+  /// No description provided for @requestGoneBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الطلبات المتاحة'**
+  String get requestGoneBack;
+
+  /// No description provided for @addressBuilding.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمارة {value}'**
+  String addressBuilding(String value);
+
+  /// No description provided for @addressFloor.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدور {value}'**
+  String addressFloor(String value);
+
+  /// No description provided for @addressApartment.
+  ///
+  /// In ar, this message translates to:
+  /// **'شقة {value}'**
+  String addressApartment(String value);
+
+  /// No description provided for @mapOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح في Google Maps'**
+  String get mapOpen;
+
+  /// No description provided for @mapFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر فتح الخريطة. تأكد من وجود متصفح أو تطبيق Google Maps.'**
+  String get mapFailed;
+
+  /// No description provided for @offerSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال عرض'**
+  String get offerSend;
+
+  /// No description provided for @offerSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال عرضك.'**
+  String get offerSent;
+
+  /// No description provided for @offerMine.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرضك على هذا الطلب'**
+  String get offerMine;
+
+  /// No description provided for @offerBlockedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكنك إرسال عروض الآن'**
+  String get offerBlockedTitle;
+
+  /// No description provided for @offerBlockedReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'مديونية العمولة {debt}، والحد المسموح {limit}. سددها من المحفظة لإرسال عروض جديدة.'**
+  String offerBlockedReason(String debt, String limit);
+
+  /// No description provided for @offerBlockedWallet.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح المحفظة'**
+  String get offerBlockedWallet;
+
+  /// No description provided for @offerPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر بالجنيه'**
+  String get offerPrice;
+
+  /// No description provided for @offerPriceInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب سعرًا صحيحًا أكبر من صفر، مثل 450.'**
+  String get offerPriceInvalid;
+
+  /// No description provided for @offerWindow.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد المطلوب: {window}'**
+  String offerWindow(String window);
+
+  /// No description provided for @offerArrivalRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر موعد الوصول.'**
+  String get offerArrivalRequired;
+
+  /// No description provided for @offerNoTimes.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد موعد متبقٍ في الفترة التي اختارها العميل.'**
+  String get offerNoTimes;
+
+  /// No description provided for @offerFee.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسوم المشوار بالجنيه'**
+  String get offerFee;
+
+  /// No description provided for @offerFeeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يدفعها العميل إذا ألغى بعد وصولك. اكتب 0 إذا لم توجد رسوم.'**
+  String get offerFeeHint;
+
+  /// No description provided for @offerFeeInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رسوم المشوار.'**
+  String get offerFeeInvalid;
+
+  /// No description provided for @offerFeeAbovePrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسوم المشوار لا تزيد عن السعر.'**
+  String get offerFeeAbovePrice;
+
+  /// No description provided for @offerDeposit.
+  ///
+  /// In ar, this message translates to:
+  /// **'العربون بالجنيه (اختياري)'**
+  String get offerDeposit;
+
+  /// No description provided for @offerDepositInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب عربونًا صحيحًا، أو اتركه فارغًا.'**
+  String get offerDepositInvalid;
+
+  /// No description provided for @offerDepositAbovePrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'العربون لا يزيد عن السعر.'**
+  String get offerDepositAbovePrice;
+
+  /// No description provided for @offerTimeConflict.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك حجز آخر قريب من هذا الموعد. اختر موعدًا آخر.'**
+  String get offerTimeConflict;
+
+  /// No description provided for @offerArrivalPassed.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الموعد فات. اختر موعدًا لاحقًا.'**
+  String get offerArrivalPassed;
 }
 
 class _ProviderLocalizationsDelegate

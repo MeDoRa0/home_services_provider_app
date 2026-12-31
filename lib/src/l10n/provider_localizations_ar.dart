@@ -256,4 +256,145 @@ class ProviderLocalizationsAr extends ProviderLocalizations {
 
   @override
   String get reviewReply => 'رد الفني';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get requestsEmpty => 'لا توجد طلبات مناسبة الآن';
+
+  @override
+  String get requestsEmptyHint =>
+      'سيصلك إشعار عند وصول طلب يطابق تخصصاتك ومناطقك.';
+
+  @override
+  String get requestUnknownCategory => 'خدمة منزلية';
+
+  @override
+  String get requestHasMyOffer => 'أرسلت عرضًا';
+
+  @override
+  String requestWindowValue(String date, String from, String to) {
+    return '$date، من $from إلى $to';
+  }
+
+  @override
+  String get requestDetailsTitle => 'تفاصيل الطلب';
+
+  @override
+  String get requestDescription => 'وصف المشكلة';
+
+  @override
+  String get requestWindow => 'الموعد المطلوب';
+
+  @override
+  String get requestCustomer => 'العميل';
+
+  @override
+  String get requestAddress => 'العنوان';
+
+  @override
+  String get requestPhotos => 'صور المشكلة';
+
+  @override
+  String get requestBookedWithMe => 'هذا الطلب محجوز معك. ستجده في «حجوزاتي».';
+
+  @override
+  String get requestGone => 'هذا الطلب لم يعد متاحًا';
+
+  @override
+  String get requestGoneHint =>
+      'ربما حُجز مع فني آخر، أو أُلغي، أو انتهى موعده.';
+
+  @override
+  String get requestGoneBack => 'عرض الطلبات المتاحة';
+
+  @override
+  String addressBuilding(String value) {
+    return 'عمارة $value';
+  }
+
+  @override
+  String addressFloor(String value) {
+    return 'الدور $value';
+  }
+
+  @override
+  String addressApartment(String value) {
+    return 'شقة $value';
+  }
+
+  @override
+  String get mapOpen => 'افتح في Google Maps';
+
+  @override
+  String get mapFailed =>
+      'تعذّر فتح الخريطة. تأكد من وجود متصفح أو تطبيق Google Maps.';
+
+  @override
+  String get offerSend => 'إرسال عرض';
+
+  @override
+  String get offerSent => 'تم إرسال عرضك.';
+
+  @override
+  String get offerMine => 'عرضك على هذا الطلب';
+
+  @override
+  String get offerBlockedTitle => 'لا يمكنك إرسال عروض الآن';
+
+  @override
+  String offerBlockedReason(String debt, String limit) {
+    return 'مديونية العمولة $debt، والحد المسموح $limit. سددها من المحفظة لإرسال عروض جديدة.';
+  }
+
+  @override
+  String get offerBlockedWallet => 'فتح المحفظة';
+
+  @override
+  String get offerPrice => 'السعر بالجنيه';
+
+  @override
+  String get offerPriceInvalid => 'اكتب سعرًا صحيحًا أكبر من صفر، مثل 450.';
+
+  @override
+  String offerWindow(String window) {
+    return 'الموعد المطلوب: $window';
+  }
+
+  @override
+  String get offerArrivalRequired => 'اختر موعد الوصول.';
+
+  @override
+  String get offerNoTimes =>
+      'لا يوجد موعد متبقٍ في الفترة التي اختارها العميل.';
+
+  @override
+  String get offerFee => 'رسوم المشوار بالجنيه';
+
+  @override
+  String get offerFeeHint =>
+      'يدفعها العميل إذا ألغى بعد وصولك. اكتب 0 إذا لم توجد رسوم.';
+
+  @override
+  String get offerFeeInvalid => 'اكتب رسوم المشوار.';
+
+  @override
+  String get offerFeeAbovePrice => 'رسوم المشوار لا تزيد عن السعر.';
+
+  @override
+  String get offerDeposit => 'العربون بالجنيه (اختياري)';
+
+  @override
+  String get offerDepositInvalid => 'اكتب عربونًا صحيحًا، أو اتركه فارغًا.';
+
+  @override
+  String get offerDepositAbovePrice => 'العربون لا يزيد عن السعر.';
+
+  @override
+  String get offerTimeConflict =>
+      'لديك حجز آخر قريب من هذا الموعد. اختر موعدًا آخر.';
+
+  @override
+  String get offerArrivalPassed => 'هذا الموعد فات. اختر موعدًا لاحقًا.';
 }

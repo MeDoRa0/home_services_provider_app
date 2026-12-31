@@ -4,9 +4,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../account/account_screen.dart';
 import '../l10n/l10n.dart';
+import '../notifications/notifications_screen.dart';
+import '../offers/offer_screen.dart';
 import '../portfolio/portfolio_screen.dart';
 import '../profile/edit_profile_screen.dart';
 import '../profile/preview_screen.dart';
+import '../requests/request_screen.dart';
+import '../requests/requests_screen.dart';
 import 'app_shell.dart';
 import 'coming_soon_screen.dart';
 
@@ -17,9 +21,14 @@ abstract final class AppRoutes {
   static const account = '/account';
 
   // Outside the shell, so these cover the tabs.
+  static const notifications = '/notifications';
   static const editProfile = '/edit-profile';
   static const portfolio = '/portfolio';
   static const preview = '/preview';
+
+  static String request(String id) => '/request/$id';
+
+  static String sendOffer(String requestId) => '/request/$requestId/offer';
 }
 
 /// Lives as long as one signed-in session, so every login starts at the
@@ -34,10 +43,7 @@ final appRouterProvider = Provider.autoDispose<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.requests,
-                builder: (_, _) => ComingSoonScreen(
-                  icon: Icons.home_repair_service_outlined,
-                  title: (context) => context.l10n.tabRequests,
-                ),
+                builder: (_, _) => const RequestsScreen(),
               ),
             ],
           ),
@@ -72,6 +78,20 @@ final appRouterProvider = Provider.autoDispose<GoRouter>((ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.notifications,
+        builder: (_, _) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.request(':id'),
+        builder: (_, state) =>
+            RequestScreen(requestId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.sendOffer(':id'),
+        builder: (_, state) =>
+            OfferScreen(requestId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: AppRoutes.editProfile,

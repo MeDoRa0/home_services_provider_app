@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 import '../l10n/l10n.dart';
+import '../notifications/notifications_button.dart';
 import '../router/app_router.dart';
 import 'own_account.dart';
 
@@ -23,7 +24,10 @@ class AccountScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.tabAccount)),
+      appBar: AppBar(
+        title: Text(l10n.tabAccount),
+        actions: const [NotificationsButton()],
+      ),
       body: ListView(
         padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
         children: [

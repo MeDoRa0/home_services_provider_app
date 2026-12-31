@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider_app/main.dart';
 import 'package:provider_app/src/l10n/provider_localizations.dart';
+import 'package:provider_app/src/maps/map_link.dart';
+import 'package:provider_app/src/offers/arrival_times.dart';
 import 'package:provider_app/src/photos/photo_picker.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/testing.dart';
@@ -81,6 +83,26 @@ class FakeAccountRepository extends FakeProviderAccountRepository {
   }
 }
 
+class FakeOffers extends FakeOfferRepository {
+  /// When set, only [submit] fails with it.
+  DataFailure? submitFailure;
+
+  @override
+  Future<String> submit(
+    String requestId,
+    Terms terms, {
+    required int cancellationFeePiasters,
+  }) async {
+    await pending?.future;
+    if (submitFailure case final failure?) throw failure;
+    return super.submit(
+      requestId,
+      terms,
+      cancellationFeePiasters: cancellationFeePiasters,
+    );
+  }
+}
+
 /// The app with fake repositories. By default a verified provider is signed
 /// in.
 class TestApp {
@@ -105,6 +127,17 @@ class TestApp {
   final photos = FakePhotoPicker();
   final directory = FakeProviderDirectoryRepository();
   final reviews = FakeReviewRepository();
+  final requests = FakeRequestRepository();
+  final offers = FakeOffers();
+  final wallet = FakeWalletRepository();
+  final notifications = FakeNotificationRepository();
+
+  /// The links opened outside the app.
+  final List<Uri> openedLinks = [];
+  bool canOpenLinks = true;
+
+  /// 10:20 in Cairo.
+  DateTime now = DateTime.utc(2026, 3, 1, 8, 20);
 
   Future<void> pump(
     WidgetTester tester, {
@@ -119,6 +152,15 @@ class TestApp {
         photoPickerProvider.overrideWithValue(photos),
         providerDirectoryRepositoryProvider.overrideWithValue(directory),
         reviewRepositoryProvider.overrideWithValue(reviews),
+        requestRepositoryProvider.overrideWithValue(requests),
+        offerRepositoryProvider.overrideWithValue(offers),
+        walletRepositoryProvider.overrideWithValue(wallet),
+        notificationRepositoryProvider.overrideWithValue(notifications),
+        clockProvider.overrideWithValue(() => now),
+        linkOpenerProvider.overrideWithValue((link) async {
+          if (canOpenLinks) openedLinks.add(link);
+          return canOpenLinks;
+        }),
         localeProvider.overrideWithBuild((_, _) => locale),
       ],
       child: const ProviderApp(
@@ -133,6 +175,78 @@ class TestApp {
     ),
   );
 }
+
+/// Puts a request, from 2 PM to 5 PM in Cairo, in the provider's list.
+RequestDetails addRequest(
+  TestApp app,
+  String id, {
+  RequestStatus status = RequestStatus.open,
+  String categoryId = 'category-1',
+  MapPin? pin,
+  List<String> mediaPaths = const [],
+  DateTime? windowEnd,
+}) {
+  final details = RequestDetails(
+    request: ServiceRequest(
+      id: id,
+      customerId: 'user-9',
+      categoryId: categoryId,
+      description: 'وصف $id',
+      areaId: maadi.id,
+      windowStart: DateTime.utc(2026, 3, 1, 12),
+      windowEnd: windowEnd ?? DateTime.utc(2026, 3, 1, 15),
+      status: status,
+      createdAt: DateTime.utc(2026, 3, 1, 8),
+    ),
+    customerName: 'منى',
+    address: Address(
+      areaId: maadi.id,
+      street: 'شارع 9',
+      building: '12',
+      floor: '3',
+      apartment: '7',
+      landmark: 'بجوار المترو',
+      pin: pin,
+    ),
+    mediaPaths: mediaPaths,
+  );
+  final request = details.request;
+  app.requests.requests.add(details);
+  app.requests.available = [
+    ...app.requests.available,
+    AvailableRequest(
+      id: id,
+      customerName: details.customerName,
+      categoryId: categoryId,
+      areaId: request.areaId,
+      description: request.description,
+      windowStart: request.windowStart,
+      windowEnd: request.windowEnd,
+      createdAt: request.createdAt,
+    ),
+  ];
+  return details;
+}
+
+/// Makes a request unreadable, as when it is booked with someone else.
+void removeRequest(TestApp app, String id) {
+  app.requests.requests.removeWhere((details) => details.request.id == id);
+  app.requests.available = [
+    for (final request in app.requests.available)
+      if (request.id != id) request,
+  ];
+}
+
+AppNotification notificationOf(
+  NotificationType type, {
+  Map<String, dynamic> data = const {},
+}) => AppNotification(
+  id: 'notification-${type.name}',
+  audience: NotificationAudience.provider,
+  type: type,
+  data: data,
+  createdAt: DateTime.utc(2026, 3, 1, 8),
+);
 
 Future<void> openTab(WidgetTester tester, String label) async {
   await tester.tap(

@@ -254,4 +254,149 @@ class ProviderLocalizationsEn extends ProviderLocalizations {
 
   @override
   String get reviewReply => 'The provider\'s reply';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get requestsEmpty => 'No suitable requests now';
+
+  @override
+  String get requestsEmptyHint =>
+      'You will be notified when a request matches your services and areas.';
+
+  @override
+  String get requestUnknownCategory => 'Home service';
+
+  @override
+  String get requestHasMyOffer => 'Offer sent';
+
+  @override
+  String requestWindowValue(String date, String from, String to) {
+    return '$date, $from to $to';
+  }
+
+  @override
+  String get requestDetailsTitle => 'Request details';
+
+  @override
+  String get requestDescription => 'The problem';
+
+  @override
+  String get requestWindow => 'Requested time';
+
+  @override
+  String get requestCustomer => 'Customer';
+
+  @override
+  String get requestAddress => 'Address';
+
+  @override
+  String get requestPhotos => 'Photos of the problem';
+
+  @override
+  String get requestBookedWithMe =>
+      'This request is booked with you. You can find it in Bookings.';
+
+  @override
+  String get requestGone => 'This request is no longer available';
+
+  @override
+  String get requestGoneHint =>
+      'It may have been booked with another provider or cancelled, or its time is over.';
+
+  @override
+  String get requestGoneBack => 'See available requests';
+
+  @override
+  String addressBuilding(String value) {
+    return 'Building $value';
+  }
+
+  @override
+  String addressFloor(String value) {
+    return 'Floor $value';
+  }
+
+  @override
+  String addressApartment(String value) {
+    return 'Apartment $value';
+  }
+
+  @override
+  String get mapOpen => 'Open in Google Maps';
+
+  @override
+  String get mapFailed =>
+      'The map could not be opened. Check that you have a browser or the Google Maps app.';
+
+  @override
+  String get offerSend => 'Send an offer';
+
+  @override
+  String get offerSent => 'Your offer was sent.';
+
+  @override
+  String get offerMine => 'Your offer on this request';
+
+  @override
+  String get offerBlockedTitle => 'You cannot send offers now';
+
+  @override
+  String offerBlockedReason(String debt, String limit) {
+    return 'You owe $debt in commission, and the limit is $limit. Settle it in the wallet to send new offers.';
+  }
+
+  @override
+  String get offerBlockedWallet => 'Open the wallet';
+
+  @override
+  String get offerPrice => 'Price in pounds';
+
+  @override
+  String get offerPriceInvalid =>
+      'Enter a valid price above zero, such as 450.';
+
+  @override
+  String offerWindow(String window) {
+    return 'Requested time: $window';
+  }
+
+  @override
+  String get offerArrivalRequired => 'Choose the arrival time.';
+
+  @override
+  String get offerNoTimes =>
+      'The period that the customer chose has no times left.';
+
+  @override
+  String get offerFee => 'Call-out fee in pounds';
+
+  @override
+  String get offerFeeHint =>
+      'The customer pays it when cancelling after you arrive. Enter 0 for no fee.';
+
+  @override
+  String get offerFeeInvalid => 'Enter the call-out fee.';
+
+  @override
+  String get offerFeeAbovePrice =>
+      'The call-out fee cannot be more than the price.';
+
+  @override
+  String get offerDeposit => 'Deposit in pounds (optional)';
+
+  @override
+  String get offerDepositInvalid => 'Enter a valid deposit, or leave it empty.';
+
+  @override
+  String get offerDepositAbovePrice =>
+      'The deposit cannot be more than the price.';
+
+  @override
+  String get offerTimeConflict =>
+      'You have another booking close to this time. Choose another time.';
+
+  @override
+  String get offerArrivalPassed => 'This time has passed. Choose a later one.';
 }

@@ -98,5 +98,79 @@
       "stars": { "type": "int" }
     }
   },
-  "reviewReply": "رد الفني"
+  "reviewReply": "رد الفني",
+  "notificationsTitle": "الإشعارات",
+  "requestsEmpty": "لا توجد طلبات مناسبة الآن",
+  "requestsEmptyHint": "سيصلك إشعار عند وصول طلب يطابق تخصصاتك ومناطقك.",
+  "requestUnknownCategory": "خدمة منزلية",
+  "requestHasMyOffer": "أرسلت عرضًا",
+  "requestWindowValue": "{date}، من {from} إلى {to}",
+  "@requestWindowValue": {
+    "placeholders": {
+      "date": { "type": "String" },
+      "from": { "type": "String" },
+      "to": { "type": "String" }
+    }
+  },
+  "requestDetailsTitle": "تفاصيل الطلب",
+  "requestDescription": "وصف المشكلة",
+  "requestWindow": "الموعد المطلوب",
+  "requestCustomer": "العميل",
+  "requestAddress": "العنوان",
+  "requestPhotos": "صور المشكلة",
+  "requestBookedWithMe": "هذا الطلب محجوز معك. ستجده في «حجوزاتي».",
+  "requestGone": "هذا الطلب لم يعد متاحًا",
+  "requestGoneHint": "ربما حُجز مع فني آخر، أو أُلغي، أو انتهى موعده.",
+  "requestGoneBack": "عرض الطلبات المتاحة",
+  "addressBuilding": "عمارة {value}",
+  "@addressBuilding": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "addressFloor": "الدور {value}",
+  "@addressFloor": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "addressApartment": "شقة {value}",
+  "@addressApartment": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "mapOpen": "افتح في Google Maps",
+  "mapFailed": "تعذّر فتح الخريطة. تأكد من وجود متصفح أو تطبيق Google Maps.",
+  "offerSend": "إرسال عرض",
+  "offerSent": "تم إرسال عرضك.",
+  "offerMine": "عرضك على هذا الطلب",
+  "offerBlockedTitle": "لا يمكنك إرسال عروض الآن",
+  "offerBlockedReason": "مديونية العمولة {debt}، والحد المسموح {limit}. سددها من المحفظة لإرسال عروض جديدة.",
+  "@offerBlockedReason": {
+    "placeholders": {
+      "debt": { "type": "String" },
+      "limit": { "type": "String" }
+    }
+  },
+  "offerBlockedWallet": "فتح المحفظة",
+  "offerPrice": "السعر بالجنيه",
+  "offerPriceInvalid": "اكتب سعرًا صحيحًا أكبر من صفر، مثل 450.",
+  "offerWindow": "الموعد المطلوب: {window}",
+  "@offerWindow": {
+    "placeholders": {
+      "window": { "type": "String" }
+    }
+  },
+  "offerArrivalRequired": "اختر موعد الوصول.",
+  "offerNoTimes": "لا يوجد موعد متبقٍ في الفترة التي اختارها العميل.",
+  "offerFee": "رسوم المشوار بالجنيه",
+  "offerFeeHint": "يدفعها العميل إذا ألغى بعد وصولك. اكتب 0 إذا لم توجد رسوم.",
+  "offerFeeInvalid": "اكتب رسوم المشوار.",
+  "offerFeeAbovePrice": "رسوم المشوار لا تزيد عن السعر.",
+  "offerDeposit": "العربون بالجنيه (اختياري)",
+  "offerDepositInvalid": "اكتب عربونًا صحيحًا، أو اتركه فارغًا.",
+  "offerDepositAbovePrice": "العربون لا يزيد عن السعر.",
+  "offerTimeConflict": "لديك حجز آخر قريب من هذا الموعد. اختر موعدًا آخر.",
+  "offerArrivalPassed": "هذا الموعد فات. اختر موعدًا لاحقًا."
 }
