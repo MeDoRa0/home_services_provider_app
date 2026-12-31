@@ -1,8 +1,4 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared/shared.dart';
-
-/// The current time, which tests replace.
-final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
 const _step = Duration(minutes: 15);
 

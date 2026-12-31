@@ -20,3 +20,11 @@ final ownOfferChangesProvider =
         (ref) => ref.watch(offerRepositoryProvider).ownOfferChanges,
       ),
     );
+
+/// Counts the changes in the provider's bookings.
+final ownBookingChangesProvider =
+    NotifierProvider.autoDispose<ChangeCounter, int>(
+      () => ChangeCounter(
+        (ref) => ref.watch(bookingRepositoryProvider).providerBookingChanges,
+      ),
+    );

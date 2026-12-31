@@ -11,6 +11,8 @@ final availableRequestsProvider =
       ref
         ..watch(notificationChangesProvider)
         ..watch(ownOfferChangesProvider)
+        // A booking takes time that other requests need.
+        ..watch(ownBookingChangesProvider)
         // The services and the areas in the profile decide what suits them.
         ..watch(
           ownAccountProvider.select((account) => account.value?.provider),
@@ -21,7 +23,10 @@ final availableRequestsProvider =
 /// Fails with `NOT_FOUND` once the request is no longer open to the provider.
 final requestDetailsProvider = FutureProvider.autoDispose
     .family<RequestDetails, String>((ref, id) {
-      ref.watch(notificationChangesProvider);
+      ref
+        ..watch(notificationChangesProvider)
+        // The end of a booking closes its request, without a notification.
+        ..watch(ownBookingChangesProvider);
       return ref.watch(requestRepositoryProvider).getRequest(id);
     }, retry: (_, _) => null);
 

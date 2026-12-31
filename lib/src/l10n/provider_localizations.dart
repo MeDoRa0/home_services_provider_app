@@ -599,7 +599,7 @@ abstract class ProviderLocalizations {
   /// No description provided for @requestBookedWithMe.
   ///
   /// In ar, this message translates to:
-  /// **'هذا الطلب محجوز معك. ستجده في «حجوزاتي».'**
+  /// **'هذا الطلب محجوز معك.'**
   String get requestBookedWithMe;
 
   /// No description provided for @requestGone.
@@ -769,6 +769,342 @@ abstract class ProviderLocalizations {
   /// In ar, this message translates to:
   /// **'هذا الموعد فات. اختر موعدًا لاحقًا.'**
   String get offerArrivalPassed;
+
+  /// No description provided for @chatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثة'**
+  String get chatTitle;
+
+  /// No description provided for @chatClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى الحجز وأُغلقت المحادثة'**
+  String get chatClosed;
+
+  /// No description provided for @bookingsUpcoming.
+  ///
+  /// In ar, this message translates to:
+  /// **'القادمة'**
+  String get bookingsUpcoming;
+
+  /// No description provided for @bookingsCurrent.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحالية'**
+  String get bookingsCurrent;
+
+  /// No description provided for @bookingsPast.
+  ///
+  /// In ar, this message translates to:
+  /// **'السابقة'**
+  String get bookingsPast;
+
+  /// No description provided for @bookingsUpcomingEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حجوزات قادمة'**
+  String get bookingsUpcomingEmpty;
+
+  /// No description provided for @bookingsCurrentEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد حجز جارٍ الآن'**
+  String get bookingsCurrentEmpty;
+
+  /// No description provided for @bookingsPastEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حجوزات سابقة'**
+  String get bookingsPastEmpty;
+
+  /// No description provided for @bookingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحجز'**
+  String get bookingTitle;
+
+  /// No description provided for @bookingOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الحجز'**
+  String get bookingOpen;
+
+  /// No description provided for @bookingWith.
+  ///
+  /// In ar, this message translates to:
+  /// **'العميل: {name}'**
+  String bookingWith(String name);
+
+  /// No description provided for @bookingAppointment.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد: {time}'**
+  String bookingAppointment(String time);
+
+  /// No description provided for @bookingTerms.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشروط المتفق عليها'**
+  String get bookingTerms;
+
+  /// No description provided for @bookingPayment.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفع: {method}'**
+  String bookingPayment(String method);
+
+  /// No description provided for @paymentCash.
+  ///
+  /// In ar, this message translates to:
+  /// **'كاش'**
+  String get paymentCash;
+
+  /// No description provided for @paymentInstapay.
+  ///
+  /// In ar, this message translates to:
+  /// **'InstaPay'**
+  String get paymentInstapay;
+
+  /// No description provided for @bookingChat.
+  ///
+  /// In ar, this message translates to:
+  /// **'محادثة العميل'**
+  String get bookingChat;
+
+  /// No description provided for @bookingConfirmed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤكد'**
+  String get bookingConfirmed;
+
+  /// No description provided for @bookingOnTheWay.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الطريق'**
+  String get bookingOnTheWay;
+
+  /// No description provided for @bookingArrived.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت'**
+  String get bookingArrived;
+
+  /// No description provided for @bookingInProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشغل جارٍ'**
+  String get bookingInProgress;
+
+  /// No description provided for @bookingAwaitingConfirmation.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار تأكيد العميل'**
+  String get bookingAwaitingConfirmation;
+
+  /// No description provided for @bookingCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتمل'**
+  String get bookingCompleted;
+
+  /// No description provided for @bookingCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغي'**
+  String get bookingCancelled;
+
+  /// No description provided for @bookingCancelledByCustomer.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألغى العميل هذا الحجز.'**
+  String get bookingCancelledByCustomer;
+
+  /// No description provided for @bookingCancelledByMe.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألغيت هذا الحجز، وعاد الطلب مفتوحًا لفنيين آخرين.'**
+  String get bookingCancelledByMe;
+
+  /// No description provided for @bookingCancelledAbsent.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألغيت هذا الحجز لأن العميل لم يكن موجودًا، وأُغلق الطلب.'**
+  String get bookingCancelledAbsent;
+
+  /// No description provided for @stepStartTrip.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنا في الطريق'**
+  String get stepStartTrip;
+
+  /// No description provided for @stepScanCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح كود الوصول'**
+  String get stepScanCode;
+
+  /// No description provided for @stepStartWork.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدء الشغل'**
+  String get stepStartWork;
+
+  /// No description provided for @stepFinishWork.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى الشغل'**
+  String get stepFinishWork;
+
+  /// No description provided for @stepResumeWork.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل الشغل'**
+  String get stepResumeWork;
+
+  /// No description provided for @completionWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبنا من العميل تأكيد انتهاء الشغل.'**
+  String get completionWaiting;
+
+  /// No description provided for @completionNotDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'العميل: لم ينتهِ الشغل'**
+  String get completionNotDone;
+
+  /// No description provided for @completionNotDoneHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل الشغل أو تواصل مع العميل. إذا لم تفعل، يُغلق الحجز تلقائيًا في موعده.'**
+  String get completionNotDoneHint;
+
+  /// The time is minutes and seconds, such as 12:05.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُغلق الحجز تلقائيًا بعد {time}'**
+  String completionTimeLeft(String time);
+
+  /// No description provided for @completionClosing.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُغلق الحجز الآن.'**
+  String get completionClosing;
+
+  /// No description provided for @bookingCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الحجز'**
+  String get bookingCancel;
+
+  /// No description provided for @bookingCancelQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'لماذا تريد إلغاء الحجز؟'**
+  String get bookingCancelQuestion;
+
+  /// No description provided for @bookingCancelHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعود الطلب مفتوحًا لفنيين آخرين، ولن يظهر لك مرة أخرى.'**
+  String get bookingCancelHint;
+
+  /// No description provided for @bookingCancelAbsentHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُغلق الطلب نهائيًا لأن العميل لم يكن موجودًا في الموعد.'**
+  String get bookingCancelAbsentHint;
+
+  /// No description provided for @bookingCancelNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'التوضيح (اختياري)'**
+  String get bookingCancelNote;
+
+  /// No description provided for @bookingCancelConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الإلغاء'**
+  String get bookingCancelConfirm;
+
+  /// No description provided for @bookingCancelledMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء الحجز.'**
+  String get bookingCancelledMessage;
+
+  /// No description provided for @cancelReasonEmergency.
+  ///
+  /// In ar, this message translates to:
+  /// **'ظرف طارئ'**
+  String get cancelReasonEmergency;
+
+  /// No description provided for @cancelReasonHealth.
+  ///
+  /// In ar, this message translates to:
+  /// **'ظرف صحي'**
+  String get cancelReasonHealth;
+
+  /// No description provided for @cancelReasonCannotReach.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أستطيع الوصول إلى العنوان'**
+  String get cancelReasonCannotReach;
+
+  /// No description provided for @cancelReasonTimeMisjudged.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخطأت في تقدير الوقت'**
+  String get cancelReasonTimeMisjudged;
+
+  /// No description provided for @cancelReasonCustomerAbsent.
+  ///
+  /// In ar, this message translates to:
+  /// **'العميل غير موجود'**
+  String get cancelReasonCustomerAbsent;
+
+  /// No description provided for @cancelReasonOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب آخر'**
+  String get cancelReasonOther;
+
+  /// No description provided for @arrivalHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب من العميل فتح كود الوصول في تطبيقه، ثم وجّه الكاميرا إليه أو اكتب الأرقام.'**
+  String get arrivalHint;
+
+  /// No description provided for @arrivalNoCamera.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكاميرا غير متاحة. اطلب من العميل أرقام كود الوصول من تطبيقه واكتبها هنا.'**
+  String get arrivalNoCamera;
+
+  /// No description provided for @arrivalCamera.
+  ///
+  /// In ar, this message translates to:
+  /// **'كاميرا مسح الكود'**
+  String get arrivalCamera;
+
+  /// No description provided for @arrivalCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود الوصول (8 أرقام)'**
+  String get arrivalCode;
+
+  /// No description provided for @arrivalCodeIncomplete.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الأرقام الثمانية كلها.'**
+  String get arrivalCodeIncomplete;
+
+  /// No description provided for @arrivalConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الوصول'**
+  String get arrivalConfirm;
 }
 
 class _ProviderLocalizationsDelegate

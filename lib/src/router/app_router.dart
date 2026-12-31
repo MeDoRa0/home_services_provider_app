@@ -3,6 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../account/account_screen.dart';
+import '../bookings/arrival_screen.dart';
+import '../bookings/booking_chat_screen.dart';
+import '../bookings/booking_screen.dart';
+import '../bookings/bookings_screen.dart';
 import '../l10n/l10n.dart';
 import '../notifications/notifications_screen.dart';
 import '../offers/offer_screen.dart';
@@ -29,6 +33,12 @@ abstract final class AppRoutes {
   static String request(String id) => '/request/$id';
 
   static String sendOffer(String requestId) => '/request/$requestId/offer';
+
+  static String booking(String id) => '/booking/$id';
+
+  static String arrival(String bookingId) => '/booking/$bookingId/arrival';
+
+  static String bookingChat(String bookingId) => '/booking/$bookingId/chat';
 }
 
 /// Lives as long as one signed-in session, so every login starts at the
@@ -51,10 +61,7 @@ final appRouterProvider = Provider.autoDispose<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.bookings,
-                builder: (_, _) => ComingSoonScreen(
-                  icon: Icons.event_note_outlined,
-                  title: (context) => context.l10n.tabBookings,
-                ),
+                builder: (_, _) => const BookingsScreen(),
               ),
             ],
           ),
@@ -92,6 +99,21 @@ final appRouterProvider = Provider.autoDispose<GoRouter>((ref) {
         path: AppRoutes.sendOffer(':id'),
         builder: (_, state) =>
             OfferScreen(requestId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.booking(':id'),
+        builder: (_, state) =>
+            BookingScreen(bookingId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.arrival(':id'),
+        builder: (_, state) =>
+            ArrivalScreen(bookingId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.bookingChat(':id'),
+        builder: (_, state) =>
+            BookingChatScreen(bookingId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: AppRoutes.editProfile,

@@ -8,6 +8,7 @@ import '../notifications/notifications_button.dart';
 import '../registration/service_catalog.dart';
 import '../router/app_router.dart';
 import '../widgets/async_view.dart';
+import '../widgets/icon_line.dart';
 import '../widgets/refreshable_list.dart';
 import 'request_providers.dart';
 import 'request_texts.dart';
@@ -99,38 +100,10 @@ class _RequestCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           if (areaName != null)
-            _IconLine(icon: Icons.location_on_outlined, text: areaName),
-          _IconLine(
+            IconLine(icon: Icons.location_on_outlined, text: areaName),
+          IconLine(
             icon: Icons.schedule,
             text: windowText(context, request.windowStart, request.windowEnd),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _IconLine extends StatelessWidget {
-  const _IconLine({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final color = theme.colorScheme.onSurfaceVariant;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(top: AppSpacing.xs),
-      child: Row(
-        children: [
-          Icon(icon, size: 16, color: color),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Text(
-              text,
-              style: theme.textTheme.bodySmall?.copyWith(color: color),
-            ),
           ),
         ],
       ),

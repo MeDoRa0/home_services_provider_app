@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider_app/main.dart';
+import 'package:provider_app/src/bookings/code_scanner.dart';
+import 'package:provider_app/src/data/clock.dart';
 import 'package:provider_app/src/l10n/provider_localizations.dart';
 import 'package:provider_app/src/maps/map_link.dart';
-import 'package:provider_app/src/offers/arrival_times.dart';
+
 import 'package:provider_app/src/photos/photo_picker.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/testing.dart';
@@ -83,6 +85,25 @@ class FakeAccountRepository extends FakeProviderAccountRepository {
   }
 }
 
+/// Stands in for the camera that reads QR codes.
+class FakeScanner {
+  bool isAvailable = true;
+
+  /// Reports a code as if it was in front of the camera.
+  late ValueChanged<String> scan;
+
+  Widget build({
+    required ValueChanged<String> onScanned,
+    required VoidCallback onUnavailable,
+  }) {
+    scan = onScanned;
+    if (!isAvailable) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => onUnavailable());
+    }
+    return const ColoredBox(color: Colors.black);
+  }
+}
+
 class FakeOffers extends FakeOfferRepository {
   /// When set, only [submit] fails with it.
   DataFailure? submitFailure;
@@ -131,6 +152,9 @@ class TestApp {
   final offers = FakeOffers();
   final wallet = FakeWalletRepository();
   final notifications = FakeNotificationRepository();
+  final bookings = FakeBookingRepository();
+  final chat = FakeChatRepository();
+  final scanner = FakeScanner();
 
   /// The links opened outside the app.
   final List<Uri> openedLinks = [];
@@ -156,6 +180,9 @@ class TestApp {
         offerRepositoryProvider.overrideWithValue(offers),
         walletRepositoryProvider.overrideWithValue(wallet),
         notificationRepositoryProvider.overrideWithValue(notifications),
+        bookingRepositoryProvider.overrideWithValue(bookings),
+        chatRepositoryProvider.overrideWithValue(chat),
+        codeScannerProvider.overrideWithValue(scanner.build),
         clockProvider.overrideWithValue(() => now),
         linkOpenerProvider.overrideWithValue((link) async {
           if (canOpenLinks) openedLinks.add(link);
@@ -235,6 +262,46 @@ void removeRequest(TestApp app, String id) {
     for (final request in app.requests.available)
       if (request.id != id) request,
   ];
+}
+
+/// The terms of an offer of 450 pounds, at 3 PM in Cairo.
+final offerTerms = Terms(
+  pricePiasters: 45000,
+  arrivalAt: DateTime.utc(2026, 3, 1, 13),
+);
+
+/// The booking `b` of the request `a`. It replaces the one before.
+void setBooking(
+  TestApp app,
+  BookingStatus status, {
+  DateTime? completionRequestedAt,
+  bool? customerSaidDone,
+  BookingSide? cancelledBy,
+  String? cancelReason,
+}) {
+  app.bookings.bookings
+    ..clear()
+    ..add(
+      Booking(
+        id: 'b',
+        requestId: 'a',
+        negotiationId: 'n',
+        categoryId: plumbing.id,
+        areaId: maadi.id,
+        providerId: 'user-1',
+        customerName: 'منى',
+        providerName: 'حسن',
+        terms: offerTerms,
+        cancellationFeePiasters: 5000,
+        paymentMethod: PaymentMethod.cash,
+        status: status,
+        completionRequestedAt: completionRequestedAt,
+        customerSaidDone: customerSaidDone,
+        cancelledBy: cancelledBy,
+        cancelReason: cancelReason,
+      ),
+    );
+  app.bookings.notifyChange();
 }
 
 AppNotification notificationOf(

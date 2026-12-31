@@ -118,7 +118,7 @@
   "requestCustomer": "العميل",
   "requestAddress": "العنوان",
   "requestPhotos": "صور المشكلة",
-  "requestBookedWithMe": "هذا الطلب محجوز معك. ستجده في «حجوزاتي».",
+  "requestBookedWithMe": "هذا الطلب محجوز معك.",
   "requestGone": "هذا الطلب لم يعد متاحًا",
   "requestGoneHint": "ربما حُجز مع فني آخر، أو أُلغي، أو انتهى موعده.",
   "requestGoneBack": "عرض الطلبات المتاحة",
@@ -172,5 +172,82 @@
   "offerDepositInvalid": "اكتب عربونًا صحيحًا، أو اتركه فارغًا.",
   "offerDepositAbovePrice": "العربون لا يزيد عن السعر.",
   "offerTimeConflict": "لديك حجز آخر قريب من هذا الموعد. اختر موعدًا آخر.",
-  "offerArrivalPassed": "هذا الموعد فات. اختر موعدًا لاحقًا."
+  "offerArrivalPassed": "هذا الموعد فات. اختر موعدًا لاحقًا.",
+  "chatTitle": "المحادثة",
+  "chatClosed": "انتهى الحجز وأُغلقت المحادثة",
+  "bookingsUpcoming": "القادمة",
+  "bookingsCurrent": "الحالية",
+  "bookingsPast": "السابقة",
+  "bookingsUpcomingEmpty": "لا توجد حجوزات قادمة",
+  "bookingsCurrentEmpty": "لا يوجد حجز جارٍ الآن",
+  "bookingsPastEmpty": "لا توجد حجوزات سابقة",
+  "bookingTitle": "الحجز",
+  "bookingOpen": "فتح الحجز",
+  "bookingWith": "العميل: {name}",
+  "@bookingWith": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "bookingAppointment": "الموعد: {time}",
+  "@bookingAppointment": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "bookingTerms": "الشروط المتفق عليها",
+  "bookingPayment": "الدفع: {method}",
+  "@bookingPayment": {
+    "placeholders": {
+      "method": { "type": "String" }
+    }
+  },
+  "paymentCash": "كاش",
+  "paymentInstapay": "InstaPay",
+  "bookingChat": "محادثة العميل",
+  "bookingConfirmed": "مؤكد",
+  "bookingOnTheWay": "في الطريق",
+  "bookingArrived": "وصلت",
+  "bookingInProgress": "الشغل جارٍ",
+  "bookingAwaitingConfirmation": "بانتظار تأكيد العميل",
+  "bookingCompleted": "مكتمل",
+  "bookingCancelled": "ملغي",
+  "bookingCancelledByCustomer": "ألغى العميل هذا الحجز.",
+  "bookingCancelledByMe": "ألغيت هذا الحجز، وعاد الطلب مفتوحًا لفنيين آخرين.",
+  "bookingCancelledAbsent": "ألغيت هذا الحجز لأن العميل لم يكن موجودًا، وأُغلق الطلب.",
+  "stepStartTrip": "أنا في الطريق",
+  "stepScanCode": "مسح كود الوصول",
+  "stepStartWork": "بدء الشغل",
+  "stepFinishWork": "انتهى الشغل",
+  "stepResumeWork": "أكمل الشغل",
+  "completionWaiting": "طلبنا من العميل تأكيد انتهاء الشغل.",
+  "completionNotDone": "العميل: لم ينتهِ الشغل",
+  "completionNotDoneHint": "أكمل الشغل أو تواصل مع العميل. إذا لم تفعل، يُغلق الحجز تلقائيًا في موعده.",
+  "completionTimeLeft": "يُغلق الحجز تلقائيًا بعد {time}",
+  "@completionTimeLeft": {
+    "description": "The time is minutes and seconds, such as 12:05.",
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "completionClosing": "يُغلق الحجز الآن.",
+  "bookingCancel": "إلغاء الحجز",
+  "bookingCancelQuestion": "لماذا تريد إلغاء الحجز؟",
+  "bookingCancelHint": "يعود الطلب مفتوحًا لفنيين آخرين، ولن يظهر لك مرة أخرى.",
+  "bookingCancelAbsentHint": "يُغلق الطلب نهائيًا لأن العميل لم يكن موجودًا في الموعد.",
+  "bookingCancelNote": "التوضيح (اختياري)",
+  "bookingCancelConfirm": "تأكيد الإلغاء",
+  "bookingCancelledMessage": "تم إلغاء الحجز.",
+  "cancelReasonEmergency": "ظرف طارئ",
+  "cancelReasonHealth": "ظرف صحي",
+  "cancelReasonCannotReach": "لا أستطيع الوصول إلى العنوان",
+  "cancelReasonTimeMisjudged": "أخطأت في تقدير الوقت",
+  "cancelReasonCustomerAbsent": "العميل غير موجود",
+  "cancelReasonOther": "سبب آخر",
+  "arrivalHint": "اطلب من العميل فتح كود الوصول في تطبيقه، ثم وجّه الكاميرا إليه أو اكتب الأرقام.",
+  "arrivalNoCamera": "الكاميرا غير متاحة. اطلب من العميل أرقام كود الوصول من تطبيقه واكتبها هنا.",
+  "arrivalCamera": "كاميرا مسح الكود",
+  "arrivalCode": "كود الوصول (8 أرقام)",
+  "arrivalCodeIncomplete": "اكتب الأرقام الثمانية كلها.",
+  "arrivalConfirm": "تأكيد الوصول"
 }

@@ -32,9 +32,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>لالتقاط الصور التي تضيفها إلى حسابك كفني.</string>
+	<string>لمسح كود الوصول، والتقاط الصور التي تضيفها إلى حسابك أو ترسلها للعميل.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>لاختيار الصور التي تضيفها إلى حسابك كفني.</string>
+	<string>لاختيار الصور التي تضيفها إلى حسابك أو ترسلها للعميل.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

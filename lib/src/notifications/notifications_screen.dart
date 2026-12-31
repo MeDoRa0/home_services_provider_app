@@ -24,7 +24,9 @@ class NotificationsScreen extends StatelessWidget {
       case NotificationType.bookingConfirmed ||
           NotificationType.customerNotDone ||
           NotificationType.bookingCancelled:
-        context.go(AppRoutes.bookings);
+        if (item.data case {'booking_id': final String id}) {
+          context.push(AppRoutes.booking(id));
+        }
       case NotificationType.debtLimitReached:
         context.go(AppRoutes.wallet);
       case NotificationType.reviewReceived:

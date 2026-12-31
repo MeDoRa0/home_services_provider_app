@@ -297,7 +297,7 @@ class ProviderLocalizationsAr extends ProviderLocalizations {
   String get requestPhotos => 'صور المشكلة';
 
   @override
-  String get requestBookedWithMe => 'هذا الطلب محجوز معك. ستجده في «حجوزاتي».';
+  String get requestBookedWithMe => 'هذا الطلب محجوز معك.';
 
   @override
   String get requestGone => 'هذا الطلب لم يعد متاحًا';
@@ -397,4 +397,187 @@ class ProviderLocalizationsAr extends ProviderLocalizations {
 
   @override
   String get offerArrivalPassed => 'هذا الموعد فات. اختر موعدًا لاحقًا.';
+
+  @override
+  String get chatTitle => 'المحادثة';
+
+  @override
+  String get chatClosed => 'انتهى الحجز وأُغلقت المحادثة';
+
+  @override
+  String get bookingsUpcoming => 'القادمة';
+
+  @override
+  String get bookingsCurrent => 'الحالية';
+
+  @override
+  String get bookingsPast => 'السابقة';
+
+  @override
+  String get bookingsUpcomingEmpty => 'لا توجد حجوزات قادمة';
+
+  @override
+  String get bookingsCurrentEmpty => 'لا يوجد حجز جارٍ الآن';
+
+  @override
+  String get bookingsPastEmpty => 'لا توجد حجوزات سابقة';
+
+  @override
+  String get bookingTitle => 'الحجز';
+
+  @override
+  String get bookingOpen => 'فتح الحجز';
+
+  @override
+  String bookingWith(String name) {
+    return 'العميل: $name';
+  }
+
+  @override
+  String bookingAppointment(String time) {
+    return 'الموعد: $time';
+  }
+
+  @override
+  String get bookingTerms => 'الشروط المتفق عليها';
+
+  @override
+  String bookingPayment(String method) {
+    return 'الدفع: $method';
+  }
+
+  @override
+  String get paymentCash => 'كاش';
+
+  @override
+  String get paymentInstapay => 'InstaPay';
+
+  @override
+  String get bookingChat => 'محادثة العميل';
+
+  @override
+  String get bookingConfirmed => 'مؤكد';
+
+  @override
+  String get bookingOnTheWay => 'في الطريق';
+
+  @override
+  String get bookingArrived => 'وصلت';
+
+  @override
+  String get bookingInProgress => 'الشغل جارٍ';
+
+  @override
+  String get bookingAwaitingConfirmation => 'بانتظار تأكيد العميل';
+
+  @override
+  String get bookingCompleted => 'مكتمل';
+
+  @override
+  String get bookingCancelled => 'ملغي';
+
+  @override
+  String get bookingCancelledByCustomer => 'ألغى العميل هذا الحجز.';
+
+  @override
+  String get bookingCancelledByMe =>
+      'ألغيت هذا الحجز، وعاد الطلب مفتوحًا لفنيين آخرين.';
+
+  @override
+  String get bookingCancelledAbsent =>
+      'ألغيت هذا الحجز لأن العميل لم يكن موجودًا، وأُغلق الطلب.';
+
+  @override
+  String get stepStartTrip => 'أنا في الطريق';
+
+  @override
+  String get stepScanCode => 'مسح كود الوصول';
+
+  @override
+  String get stepStartWork => 'بدء الشغل';
+
+  @override
+  String get stepFinishWork => 'انتهى الشغل';
+
+  @override
+  String get stepResumeWork => 'أكمل الشغل';
+
+  @override
+  String get completionWaiting => 'طلبنا من العميل تأكيد انتهاء الشغل.';
+
+  @override
+  String get completionNotDone => 'العميل: لم ينتهِ الشغل';
+
+  @override
+  String get completionNotDoneHint =>
+      'أكمل الشغل أو تواصل مع العميل. إذا لم تفعل، يُغلق الحجز تلقائيًا في موعده.';
+
+  @override
+  String completionTimeLeft(String time) {
+    return 'يُغلق الحجز تلقائيًا بعد $time';
+  }
+
+  @override
+  String get completionClosing => 'يُغلق الحجز الآن.';
+
+  @override
+  String get bookingCancel => 'إلغاء الحجز';
+
+  @override
+  String get bookingCancelQuestion => 'لماذا تريد إلغاء الحجز؟';
+
+  @override
+  String get bookingCancelHint =>
+      'يعود الطلب مفتوحًا لفنيين آخرين، ولن يظهر لك مرة أخرى.';
+
+  @override
+  String get bookingCancelAbsentHint =>
+      'يُغلق الطلب نهائيًا لأن العميل لم يكن موجودًا في الموعد.';
+
+  @override
+  String get bookingCancelNote => 'التوضيح (اختياري)';
+
+  @override
+  String get bookingCancelConfirm => 'تأكيد الإلغاء';
+
+  @override
+  String get bookingCancelledMessage => 'تم إلغاء الحجز.';
+
+  @override
+  String get cancelReasonEmergency => 'ظرف طارئ';
+
+  @override
+  String get cancelReasonHealth => 'ظرف صحي';
+
+  @override
+  String get cancelReasonCannotReach => 'لا أستطيع الوصول إلى العنوان';
+
+  @override
+  String get cancelReasonTimeMisjudged => 'أخطأت في تقدير الوقت';
+
+  @override
+  String get cancelReasonCustomerAbsent => 'العميل غير موجود';
+
+  @override
+  String get cancelReasonOther => 'سبب آخر';
+
+  @override
+  String get arrivalHint =>
+      'اطلب من العميل فتح كود الوصول في تطبيقه، ثم وجّه الكاميرا إليه أو اكتب الأرقام.';
+
+  @override
+  String get arrivalNoCamera =>
+      'الكاميرا غير متاحة. اطلب من العميل أرقام كود الوصول من تطبيقه واكتبها هنا.';
+
+  @override
+  String get arrivalCamera => 'كاميرا مسح الكود';
+
+  @override
+  String get arrivalCode => 'كود الوصول (8 أرقام)';
+
+  @override
+  String get arrivalCodeIncomplete => 'اكتب الأرقام الثمانية كلها.';
+
+  @override
+  String get arrivalConfirm => 'تأكيد الوصول';
 }

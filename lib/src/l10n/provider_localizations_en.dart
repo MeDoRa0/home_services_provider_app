@@ -295,8 +295,7 @@ class ProviderLocalizationsEn extends ProviderLocalizations {
   String get requestPhotos => 'Photos of the problem';
 
   @override
-  String get requestBookedWithMe =>
-      'This request is booked with you. You can find it in Bookings.';
+  String get requestBookedWithMe => 'This request is booked with you.';
 
   @override
   String get requestGone => 'This request is no longer available';
@@ -399,4 +398,189 @@ class ProviderLocalizationsEn extends ProviderLocalizations {
 
   @override
   String get offerArrivalPassed => 'This time has passed. Choose a later one.';
+
+  @override
+  String get chatTitle => 'Chat';
+
+  @override
+  String get chatClosed => 'The booking has ended, and the chat is closed';
+
+  @override
+  String get bookingsUpcoming => 'Upcoming';
+
+  @override
+  String get bookingsCurrent => 'Current';
+
+  @override
+  String get bookingsPast => 'Past';
+
+  @override
+  String get bookingsUpcomingEmpty => 'No upcoming bookings';
+
+  @override
+  String get bookingsCurrentEmpty => 'No booking in progress now';
+
+  @override
+  String get bookingsPastEmpty => 'No past bookings';
+
+  @override
+  String get bookingTitle => 'Booking';
+
+  @override
+  String get bookingOpen => 'Open the booking';
+
+  @override
+  String bookingWith(String name) {
+    return 'Customer: $name';
+  }
+
+  @override
+  String bookingAppointment(String time) {
+    return 'Appointment: $time';
+  }
+
+  @override
+  String get bookingTerms => 'Agreed terms';
+
+  @override
+  String bookingPayment(String method) {
+    return 'Payment: $method';
+  }
+
+  @override
+  String get paymentCash => 'Cash';
+
+  @override
+  String get paymentInstapay => 'InstaPay';
+
+  @override
+  String get bookingChat => 'Chat with the customer';
+
+  @override
+  String get bookingConfirmed => 'Confirmed';
+
+  @override
+  String get bookingOnTheWay => 'On the way';
+
+  @override
+  String get bookingArrived => 'Arrived';
+
+  @override
+  String get bookingInProgress => 'Work in progress';
+
+  @override
+  String get bookingAwaitingConfirmation => 'Waiting for the customer';
+
+  @override
+  String get bookingCompleted => 'Completed';
+
+  @override
+  String get bookingCancelled => 'Cancelled';
+
+  @override
+  String get bookingCancelledByCustomer =>
+      'The customer cancelled this booking.';
+
+  @override
+  String get bookingCancelledByMe =>
+      'You cancelled this booking, and the request is open again for other providers.';
+
+  @override
+  String get bookingCancelledAbsent =>
+      'You cancelled this booking because the customer was absent, and the request is closed.';
+
+  @override
+  String get stepStartTrip => 'I am on my way';
+
+  @override
+  String get stepScanCode => 'Scan arrival code';
+
+  @override
+  String get stepStartWork => 'Start work';
+
+  @override
+  String get stepFinishWork => 'Work is done';
+
+  @override
+  String get stepResumeWork => 'Continue work';
+
+  @override
+  String get completionWaiting =>
+      'We asked the customer to confirm that the work is done.';
+
+  @override
+  String get completionNotDone => 'Customer: not done yet';
+
+  @override
+  String get completionNotDoneHint =>
+      'Continue the work or contact the customer. Otherwise the booking still completes by itself on time.';
+
+  @override
+  String completionTimeLeft(String time) {
+    return 'The booking completes by itself in $time';
+  }
+
+  @override
+  String get completionClosing => 'The booking is completing now.';
+
+  @override
+  String get bookingCancel => 'Cancel booking';
+
+  @override
+  String get bookingCancelQuestion => 'Why do you want to cancel the booking?';
+
+  @override
+  String get bookingCancelHint =>
+      'The request opens again for other providers, and you will not see it again.';
+
+  @override
+  String get bookingCancelAbsentHint =>
+      'The request closes for good, because the customer was absent at the appointment.';
+
+  @override
+  String get bookingCancelNote => 'Details (optional)';
+
+  @override
+  String get bookingCancelConfirm => 'Confirm cancellation';
+
+  @override
+  String get bookingCancelledMessage => 'The booking was cancelled.';
+
+  @override
+  String get cancelReasonEmergency => 'Emergency';
+
+  @override
+  String get cancelReasonHealth => 'Health reasons';
+
+  @override
+  String get cancelReasonCannotReach => 'I cannot reach the address';
+
+  @override
+  String get cancelReasonTimeMisjudged => 'I misjudged the time';
+
+  @override
+  String get cancelReasonCustomerAbsent => 'The customer is absent';
+
+  @override
+  String get cancelReasonOther => 'Another reason';
+
+  @override
+  String get arrivalHint =>
+      'Ask the customer to open the arrival code in their app, then point the camera at it or type the digits.';
+
+  @override
+  String get arrivalNoCamera =>
+      'The camera is not available. Ask the customer for the digits of the arrival code in their app, and type them here.';
+
+  @override
+  String get arrivalCamera => 'Camera that scans the code';
+
+  @override
+  String get arrivalCode => 'Arrival code (8 digits)';
+
+  @override
+  String get arrivalCodeIncomplete => 'Enter all eight digits.';
+
+  @override
+  String get arrivalConfirm => 'Confirm arrival';
 }
