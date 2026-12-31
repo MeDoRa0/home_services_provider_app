@@ -8,6 +8,8 @@ import '../bookings/booking_chat_screen.dart';
 import '../bookings/booking_screen.dart';
 import '../bookings/bookings_screen.dart';
 import '../l10n/l10n.dart';
+import '../negotiations/negotiation_screen.dart';
+import '../negotiations/propose_screen.dart';
 import '../notifications/notifications_screen.dart';
 import '../offers/offer_screen.dart';
 import '../portfolio/portfolio_screen.dart';
@@ -33,6 +35,14 @@ abstract final class AppRoutes {
   static String request(String id) => '/request/$id';
 
   static String sendOffer(String requestId) => '/request/$requestId/offer';
+
+  static String negotiation(String id) => '/negotiation/$id';
+
+  /// The negotiation, starting at its chat.
+  static String negotiationChat(String id) => '/negotiation/$id?tab=chat';
+
+  static String propose(String negotiationId) =>
+      '/negotiation/$negotiationId/propose';
 
   static String booking(String id) => '/booking/$id';
 
@@ -99,6 +109,18 @@ final appRouterProvider = Provider.autoDispose<GoRouter>((ref) {
         path: AppRoutes.sendOffer(':id'),
         builder: (_, state) =>
             OfferScreen(requestId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.negotiation(':id'),
+        builder: (_, state) => NegotiationScreen(
+          negotiationId: state.pathParameters['id']!,
+          startsAtChat: state.uri.queryParameters['tab'] == 'chat',
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.propose(':id'),
+        builder: (_, state) =>
+            ProposeScreen(negotiationId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: AppRoutes.booking(':id'),

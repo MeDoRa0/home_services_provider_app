@@ -21,6 +21,15 @@ final ownOfferChangesProvider =
       ),
     );
 
+/// Counts the changes in the provider's negotiations, also for a proposal.
+final ownNegotiationChangesProvider =
+    NotifierProvider.autoDispose<ChangeCounter, int>(
+      () => ChangeCounter(
+        (ref) =>
+            ref.watch(negotiationRepositoryProvider).providerNegotiationChanges,
+      ),
+    );
+
 /// Counts the changes in the provider's bookings.
 final ownBookingChangesProvider =
     NotifierProvider.autoDispose<ChangeCounter, int>(

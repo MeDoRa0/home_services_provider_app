@@ -173,6 +173,46 @@
   "offerDepositAbovePrice": "العربون لا يزيد عن السعر.",
   "offerTimeConflict": "لديك حجز آخر قريب من هذا الموعد. اختر موعدًا آخر.",
   "offerArrivalPassed": "هذا الموعد فات. اختر موعدًا لاحقًا.",
+  "requestsAvailable": "المتاحة",
+  "offersTitle": "عروضي",
+  "offersEmpty": "لم ترسل عروضًا بعد",
+  "offersEmptyHint": "افتح طلبًا متاحًا وأرسل عرضك عليه.",
+  "offerStatusActive": "بانتظار العميل",
+  "offerStatusNegotiating": "تفاوض مفتوح",
+  "offerStatusAgreed": "تم الاتفاق",
+  "offerStatusAccepted": "تم الحجز",
+  "offerStatusWithdrawn": "سحبته",
+  "offerStatusClosed": "مغلق",
+  "offerWithdraw": "سحب العرض",
+  "offerWithdrawQuestion": "سحب هذا العرض؟",
+  "offerWithdrawHint": "لن يراه العميل بعد ذلك. يمكنك إرسال عرض جديد ما دام الطلب متاحًا.",
+  "negotiationTitle": "التفاوض",
+  "negotiationTerms": "الشروط",
+  "negotiationOpen": "فتح التفاوض",
+  "negotiationAnswer": "الرد على اقتراح العميل",
+  "negotiationFee": "رسوم المشوار من عرضك: {amount}، ولا تتغير في التفاوض.",
+  "@negotiationFee": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "negotiationAccept": "قبول الاقتراح",
+  "negotiationWaiting": "بانتظار رد العميل على اقتراحك.",
+  "negotiationAgreed": "تم الاتفاق. بانتظار تأكيد العميل.",
+  "negotiationEnd": "إنهاء التفاوض",
+  "negotiationEndQuestion": "إنهاء التفاوض مع العميل؟",
+  "negotiationEndHint": "تُغلق المحادثة، ويظل عرضك الأصلي متاحًا للعميل حتى تسحبه.",
+  "negotiationEnded": "انتهى التفاوض",
+  "negotiationEndedHint": "تجد آخر حالة لعرضك في «عروضي».",
+  "proposeOther": "اقتراح شروط أخرى",
+  "proposeSend": "إرسال الاقتراح",
+  "proposeSent": "تم إرسال اقتراحك.",
+  "proposePriceBelowFee": "السعر لا يقل عن رسوم المشوار ({amount}).",
+  "@proposePriceBelowFee": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
   "chatTitle": "المحادثة",
   "chatClosed": "انتهى الحجز وأُغلقت المحادثة",
   "bookingsUpcoming": "القادمة",

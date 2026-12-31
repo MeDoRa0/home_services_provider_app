@@ -5,51 +5,75 @@ import 'package:shared/shared.dart';
 
 import '../l10n/l10n.dart';
 import '../notifications/notifications_button.dart';
+import '../offers/own_offers_view.dart';
 import '../registration/service_catalog.dart';
 import '../router/app_router.dart';
 import '../widgets/async_view.dart';
 import '../widgets/icon_line.dart';
+import '../widgets/keep_alive_tab.dart';
 import '../widgets/refreshable_list.dart';
 import 'request_providers.dart';
 import 'request_texts.dart';
 
-/// The open requests that suit the provider.
-class RequestsScreen extends ConsumerWidget {
+/// The open requests that suit the provider, and the offers on them.
+class RequestsScreen extends StatelessWidget {
   const RequestsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.tabRequests),
+          actions: const [NotificationsButton()],
+          bottom: TabBar(
+            tabs: [
+              Tab(text: l10n.requestsAvailable),
+              Tab(text: l10n.offersTitle),
+            ],
+          ),
+        ),
+        body: const TabBarView(
+          children: [
+            KeepAliveTab(child: _AvailableRequests()),
+            KeepAliveTab(child: OwnOffersView()),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AvailableRequests extends ConsumerWidget {
+  const _AvailableRequests();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     // The names are a detail here, so the list does not wait for them.
     final catalog = ref.watch(serviceCatalogProvider).value;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.tabRequests),
-        actions: const [NotificationsButton()],
-      ),
-      body: AsyncView(
-        value: ref.watch(availableRequestsProvider),
-        onRetry: () => ref.invalidate(availableRequestsProvider),
-        builder: (requests) => RefreshableList(
-          onRefresh: () {
-            ref.invalidate(serviceCatalogProvider);
-            return ref.refresh(availableRequestsProvider.future);
-          },
-          empty: EmptyView(
-            icon: Icons.home_repair_service_outlined,
-            title: l10n.requestsEmpty,
-            message: l10n.requestsEmptyHint,
-          ),
-          children: [
-            for (final request in requests)
-              Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  bottom: AppSpacing.md,
-                ),
-                child: _RequestCard(request: request, catalog: catalog),
-              ),
-          ],
+    return AsyncView(
+      value: ref.watch(availableRequestsProvider),
+      onRetry: () => ref.invalidate(availableRequestsProvider),
+      builder: (requests) => RefreshableList(
+        onRefresh: () {
+          ref.invalidate(serviceCatalogProvider);
+          return ref.refresh(availableRequestsProvider.future);
+        },
+        empty: EmptyView(
+          icon: Icons.home_repair_service_outlined,
+          title: l10n.requestsEmpty,
+          message: l10n.requestsEmptyHint,
         ),
+        children: [
+          for (final request in requests)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.md),
+              child: _RequestCard(request: request, catalog: catalog),
+            ),
+        ],
       ),
     );
   }

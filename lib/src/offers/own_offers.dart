@@ -5,19 +5,35 @@ import '../data/server_changes.dart';
 import '../requests/request_providers.dart';
 import '../wallet/own_wallet.dart';
 
-/// Every offer of the provider, newest first.
+/// An offer of the provider, and the open negotiation about it.
+typedef SentOffer = ({OwnOffer offer, Negotiation? negotiation});
+
+/// Every offer of the provider, newest first. The old ones stay while they are
+/// read again.
 final ownOffersProvider =
-    AsyncNotifierProvider.autoDispose<OwnOffersController, List<OwnOffer>>(
+    AsyncNotifierProvider.autoDispose<OwnOffersController, List<SentOffer>>(
       OwnOffersController.new,
       // The error view has its own retry button.
       retry: (_, _) => null,
     );
 
-class OwnOffersController extends AsyncNotifier<List<OwnOffer>> {
+class OwnOffersController extends AsyncNotifier<List<SentOffer>> {
   @override
-  Future<List<OwnOffer>> build() {
-    ref.watch(ownOfferChangesProvider);
-    return ref.watch(offerRepositoryProvider).getOwnOffers();
+  Future<List<SentOffer>> build() async {
+    ref
+      ..watch(ownOfferChangesProvider)
+      ..watch(ownNegotiationChangesProvider);
+    final offers = ref.watch(offerRepositoryProvider).getOwnOffers();
+    final negotiations = ref
+        .watch(negotiationRepositoryProvider)
+        .getOpenAsProvider();
+    // Fails with the first error itself, which has a message for the user.
+    await Future.wait([offers, negotiations]);
+    final byOffer = {for (final item in await negotiations) item.offerId: item};
+    return [
+      for (final offer in await offers)
+        (offer: offer, negotiation: byOffer[offer.id]),
+    ];
   }
 
   /// Throws `DataFailure` when the offer is not sent.
@@ -25,15 +41,23 @@ class OwnOffersController extends AsyncNotifier<List<OwnOffer>> {
     String requestId,
     Terms terms, {
     required int cancellationFeePiasters,
-  }) async {
+  }) => _change(
+    (repository) => repository.submit(
+      requestId,
+      terms,
+      cancellationFeePiasters: cancellationFeePiasters,
+    ),
+  );
+
+  /// Throws `DataFailure` when the offer is not withdrawn.
+  Future<void> withdraw(String offerId) =>
+      _change((repository) => repository.withdraw(offerId));
+
+  Future<void> _change(
+    Future<void> Function(OfferRepository repository) change,
+  ) async {
     try {
-      await ref
-          .read(offerRepositoryProvider)
-          .submit(
-            requestId,
-            terms,
-            cancellationFeePiasters: cancellationFeePiasters,
-          );
+      await change(ref.read(offerRepositoryProvider));
     } finally {
       // Also after a failure: the request or the wallet may have changed, or
       // only the answer was lost.
@@ -41,7 +65,7 @@ class OwnOffersController extends AsyncNotifier<List<OwnOffer>> {
         ref
           ..invalidateSelf()
           ..invalidate(availableRequestsProvider)
-          ..invalidate(requestDetailsProvider(requestId))
+          ..invalidate(requestDetailsProvider)
           ..invalidate(ownWalletProvider);
       }
     }

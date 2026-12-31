@@ -152,6 +152,7 @@ class TestApp {
   final offers = FakeOffers();
   final wallet = FakeWalletRepository();
   final notifications = FakeNotificationRepository();
+  final negotiations = FakeNegotiationRepository();
   final bookings = FakeBookingRepository();
   final chat = FakeChatRepository();
   final scanner = FakeScanner();
@@ -180,6 +181,7 @@ class TestApp {
         offerRepositoryProvider.overrideWithValue(offers),
         walletRepositoryProvider.overrideWithValue(wallet),
         notificationRepositoryProvider.overrideWithValue(notifications),
+        negotiationRepositoryProvider.overrideWithValue(negotiations),
         bookingRepositoryProvider.overrideWithValue(bookings),
         chatRepositoryProvider.overrideWithValue(chat),
         codeScannerProvider.overrideWithValue(scanner.build),
@@ -269,6 +271,55 @@ final offerTerms = Terms(
   pricePiasters: 45000,
   arrivalAt: DateTime.utc(2026, 3, 1, 13),
 );
+
+/// Puts an offer of the provider on the request `a`.
+OwnOffer addOffer(TestApp app, {OfferStatus status = OfferStatus.active}) {
+  final offer = OwnOffer(
+    id: 'offer-${app.offers.own.length + 1}',
+    requestId: 'a',
+    categoryId: plumbing.id,
+    areaId: maadi.id,
+    terms: offerTerms,
+    cancellationFeePiasters: 5000,
+    status: status,
+    createdAt: DateTime.utc(2026, 3, 1, 8),
+  );
+  app.offers.own.insert(0, offer);
+  return offer;
+}
+
+Proposal proposalOf(int version, {required bool isMine, int price = 45000}) =>
+    Proposal(
+      version: version,
+      isMine: isMine,
+      terms: Terms(pricePiasters: price, arrivalAt: offerTerms.arrivalAt),
+      createdAt: DateTime.utc(2026, 3, 1, 8, version),
+    );
+
+/// The negotiation `n` about the first offer. It replaces the one before, as
+/// when the customer or the server changes it.
+void setNegotiation(
+  TestApp app, {
+  NegotiationStatus status = NegotiationStatus.active,
+  required List<Proposal> proposals,
+}) {
+  app.negotiations.negotiations
+    ..clear()
+    ..add(
+      Negotiation(
+        id: 'n',
+        requestId: 'a',
+        offerId: 'offer-1',
+        providerId: 'user-1',
+        customerName: 'منى',
+        providerName: 'حسن',
+        status: status,
+        cancellationFeePiasters: 5000,
+        proposals: proposals,
+      ),
+    );
+  app.negotiations.notifyChange();
+}
 
 /// The booking `b` of the request `a`. It replaces the one before.
 void setBooking(

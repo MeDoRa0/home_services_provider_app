@@ -399,6 +399,102 @@ class ProviderLocalizationsAr extends ProviderLocalizations {
   String get offerArrivalPassed => 'هذا الموعد فات. اختر موعدًا لاحقًا.';
 
   @override
+  String get requestsAvailable => 'المتاحة';
+
+  @override
+  String get offersTitle => 'عروضي';
+
+  @override
+  String get offersEmpty => 'لم ترسل عروضًا بعد';
+
+  @override
+  String get offersEmptyHint => 'افتح طلبًا متاحًا وأرسل عرضك عليه.';
+
+  @override
+  String get offerStatusActive => 'بانتظار العميل';
+
+  @override
+  String get offerStatusNegotiating => 'تفاوض مفتوح';
+
+  @override
+  String get offerStatusAgreed => 'تم الاتفاق';
+
+  @override
+  String get offerStatusAccepted => 'تم الحجز';
+
+  @override
+  String get offerStatusWithdrawn => 'سحبته';
+
+  @override
+  String get offerStatusClosed => 'مغلق';
+
+  @override
+  String get offerWithdraw => 'سحب العرض';
+
+  @override
+  String get offerWithdrawQuestion => 'سحب هذا العرض؟';
+
+  @override
+  String get offerWithdrawHint =>
+      'لن يراه العميل بعد ذلك. يمكنك إرسال عرض جديد ما دام الطلب متاحًا.';
+
+  @override
+  String get negotiationTitle => 'التفاوض';
+
+  @override
+  String get negotiationTerms => 'الشروط';
+
+  @override
+  String get negotiationOpen => 'فتح التفاوض';
+
+  @override
+  String get negotiationAnswer => 'الرد على اقتراح العميل';
+
+  @override
+  String negotiationFee(String amount) {
+    return 'رسوم المشوار من عرضك: $amount، ولا تتغير في التفاوض.';
+  }
+
+  @override
+  String get negotiationAccept => 'قبول الاقتراح';
+
+  @override
+  String get negotiationWaiting => 'بانتظار رد العميل على اقتراحك.';
+
+  @override
+  String get negotiationAgreed => 'تم الاتفاق. بانتظار تأكيد العميل.';
+
+  @override
+  String get negotiationEnd => 'إنهاء التفاوض';
+
+  @override
+  String get negotiationEndQuestion => 'إنهاء التفاوض مع العميل؟';
+
+  @override
+  String get negotiationEndHint =>
+      'تُغلق المحادثة، ويظل عرضك الأصلي متاحًا للعميل حتى تسحبه.';
+
+  @override
+  String get negotiationEnded => 'انتهى التفاوض';
+
+  @override
+  String get negotiationEndedHint => 'تجد آخر حالة لعرضك في «عروضي».';
+
+  @override
+  String get proposeOther => 'اقتراح شروط أخرى';
+
+  @override
+  String get proposeSend => 'إرسال الاقتراح';
+
+  @override
+  String get proposeSent => 'تم إرسال اقتراحك.';
+
+  @override
+  String proposePriceBelowFee(String amount) {
+    return 'السعر لا يقل عن رسوم المشوار ($amount).';
+  }
+
+  @override
   String get chatTitle => 'المحادثة';
 
   @override

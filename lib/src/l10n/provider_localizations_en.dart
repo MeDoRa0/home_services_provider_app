@@ -400,6 +400,106 @@ class ProviderLocalizationsEn extends ProviderLocalizations {
   String get offerArrivalPassed => 'This time has passed. Choose a later one.';
 
   @override
+  String get requestsAvailable => 'Available';
+
+  @override
+  String get offersTitle => 'My offers';
+
+  @override
+  String get offersEmpty => 'You have not sent any offers yet';
+
+  @override
+  String get offersEmptyHint =>
+      'Open an available request and send your offer.';
+
+  @override
+  String get offerStatusActive => 'Waiting for the customer';
+
+  @override
+  String get offerStatusNegotiating => 'Negotiating';
+
+  @override
+  String get offerStatusAgreed => 'Agreed';
+
+  @override
+  String get offerStatusAccepted => 'Booked';
+
+  @override
+  String get offerStatusWithdrawn => 'Withdrawn';
+
+  @override
+  String get offerStatusClosed => 'Closed';
+
+  @override
+  String get offerWithdraw => 'Withdraw offer';
+
+  @override
+  String get offerWithdrawQuestion => 'Withdraw this offer?';
+
+  @override
+  String get offerWithdrawHint =>
+      'The customer will no longer see it. You can send a new offer while the request is available.';
+
+  @override
+  String get negotiationTitle => 'Negotiation';
+
+  @override
+  String get negotiationTerms => 'Terms';
+
+  @override
+  String get negotiationOpen => 'Open the negotiation';
+
+  @override
+  String get negotiationAnswer => 'Answer the customer\'s proposal';
+
+  @override
+  String negotiationFee(String amount) {
+    return 'Call-out fee from your offer: $amount. It does not change in the negotiation.';
+  }
+
+  @override
+  String get negotiationAccept => 'Accept proposal';
+
+  @override
+  String get negotiationWaiting =>
+      'Waiting for the customer to answer your proposal.';
+
+  @override
+  String get negotiationAgreed =>
+      'Agreed. Waiting for the customer to confirm.';
+
+  @override
+  String get negotiationEnd => 'End negotiation';
+
+  @override
+  String get negotiationEndQuestion => 'End the negotiation with the customer?';
+
+  @override
+  String get negotiationEndHint =>
+      'The chat closes. The customer can still use your original offer until you withdraw it.';
+
+  @override
+  String get negotiationEnded => 'The negotiation has ended';
+
+  @override
+  String get negotiationEndedHint =>
+      'You can find the latest status of your offer in My offers.';
+
+  @override
+  String get proposeOther => 'Propose other terms';
+
+  @override
+  String get proposeSend => 'Send proposal';
+
+  @override
+  String get proposeSent => 'Your proposal was sent.';
+
+  @override
+  String proposePriceBelowFee(String amount) {
+    return 'The price cannot be less than the call-out fee ($amount).';
+  }
+
+  @override
   String get chatTitle => 'Chat';
 
   @override

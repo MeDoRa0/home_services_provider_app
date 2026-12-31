@@ -12,14 +12,19 @@ class NotificationsScreen extends StatelessWidget {
     switch (item.type) {
       case NotificationType.requestAvailable ||
           NotificationType.requestReopened ||
-          NotificationType.offerClosed ||
-          // The request shows the offer until the negotiation has a screen.
-          NotificationType.proposalReceived ||
-          NotificationType.proposalAccepted ||
-          NotificationType.negotiationEnded ||
-          NotificationType.messageReceived:
+          NotificationType.offerClosed:
         if (item.data case {'request_id': final String id}) {
           context.push(AppRoutes.request(id));
+        }
+      case NotificationType.proposalReceived ||
+          NotificationType.proposalAccepted ||
+          NotificationType.negotiationEnded:
+        if (item.data case {'negotiation_id': final String id}) {
+          context.push(AppRoutes.negotiation(id));
+        }
+      case NotificationType.messageReceived:
+        if (item.data case {'negotiation_id': final String id}) {
+          context.push(AppRoutes.negotiationChat(id));
         }
       case NotificationType.bookingConfirmed ||
           NotificationType.customerNotDone ||

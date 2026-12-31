@@ -1,0 +1,24 @@
+import 'package:material_ui/material_ui.dart';
+
+/// Keeps a tab of a `TabBarView` as it is while another one is open, instead
+/// of loading it again.
+class KeepAliveTab extends StatefulWidget {
+  const KeepAliveTab({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<KeepAliveTab> createState() => _KeepAliveTabState();
+}
+
+class _KeepAliveTabState extends State<KeepAliveTab>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return widget.child;
+  }
+}

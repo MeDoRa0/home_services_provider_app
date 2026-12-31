@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../router/app_router.dart';
 import '../wallet/own_wallet.dart';
 import '../widgets/async_view.dart';
+import 'own_offer_card.dart';
 import 'own_offers.dart';
 
 /// The provider's offer on an open request, or the way to send one.
@@ -21,43 +22,17 @@ class OfferSection extends ConsumerWidget {
       value: ref.watch(ownOffersProvider),
       onRetry: () => ref.invalidate(ownOffersProvider),
       builder: (offers) {
-        final offer = offers
+        final sent = offers
             .where(
-              (offer) =>
-                  offer.requestId == requestId &&
-                  offer.status == OfferStatus.active,
+              (sent) =>
+                  sent.offer.requestId == requestId &&
+                  sent.offer.status == OfferStatus.active,
             )
             .firstOrNull;
-        return offer == null
+        return sent == null
             ? _NewOffer(requestId: requestId)
-            : _SentOffer(offer: offer);
+            : OwnOfferCard(sent: sent, title: context.l10n.offerMine);
       },
-    );
-  }
-}
-
-class _SentOffer extends StatelessWidget {
-  const _SentOffer({required this.offer});
-
-  final OwnOffer offer;
-
-  @override
-  Widget build(BuildContext context) {
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            context.l10n.offerMine,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          TermsSummary(
-            terms: offer.terms,
-            cancellationFeePiasters: offer.cancellationFeePiasters,
-          ),
-        ],
-      ),
     );
   }
 }

@@ -770,6 +770,186 @@ abstract class ProviderLocalizations {
   /// **'هذا الموعد فات. اختر موعدًا لاحقًا.'**
   String get offerArrivalPassed;
 
+  /// No description provided for @requestsAvailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتاحة'**
+  String get requestsAvailable;
+
+  /// No description provided for @offersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عروضي'**
+  String get offersTitle;
+
+  /// No description provided for @offersEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم ترسل عروضًا بعد'**
+  String get offersEmpty;
+
+  /// No description provided for @offersEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح طلبًا متاحًا وأرسل عرضك عليه.'**
+  String get offersEmptyHint;
+
+  /// No description provided for @offerStatusActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار العميل'**
+  String get offerStatusActive;
+
+  /// No description provided for @offerStatusNegotiating.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاوض مفتوح'**
+  String get offerStatusNegotiating;
+
+  /// No description provided for @offerStatusAgreed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الاتفاق'**
+  String get offerStatusAgreed;
+
+  /// No description provided for @offerStatusAccepted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحجز'**
+  String get offerStatusAccepted;
+
+  /// No description provided for @offerStatusWithdrawn.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحبته'**
+  String get offerStatusWithdrawn;
+
+  /// No description provided for @offerStatusClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلق'**
+  String get offerStatusClosed;
+
+  /// No description provided for @offerWithdraw.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب العرض'**
+  String get offerWithdraw;
+
+  /// No description provided for @offerWithdrawQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب هذا العرض؟'**
+  String get offerWithdrawQuestion;
+
+  /// No description provided for @offerWithdrawHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يراه العميل بعد ذلك. يمكنك إرسال عرض جديد ما دام الطلب متاحًا.'**
+  String get offerWithdrawHint;
+
+  /// No description provided for @negotiationTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفاوض'**
+  String get negotiationTitle;
+
+  /// No description provided for @negotiationTerms.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشروط'**
+  String get negotiationTerms;
+
+  /// No description provided for @negotiationOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح التفاوض'**
+  String get negotiationOpen;
+
+  /// No description provided for @negotiationAnswer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرد على اقتراح العميل'**
+  String get negotiationAnswer;
+
+  /// No description provided for @negotiationFee.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسوم المشوار من عرضك: {amount}، ولا تتغير في التفاوض.'**
+  String negotiationFee(String amount);
+
+  /// No description provided for @negotiationAccept.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول الاقتراح'**
+  String get negotiationAccept;
+
+  /// No description provided for @negotiationWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار رد العميل على اقتراحك.'**
+  String get negotiationWaiting;
+
+  /// No description provided for @negotiationAgreed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الاتفاق. بانتظار تأكيد العميل.'**
+  String get negotiationAgreed;
+
+  /// No description provided for @negotiationEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء التفاوض'**
+  String get negotiationEnd;
+
+  /// No description provided for @negotiationEndQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء التفاوض مع العميل؟'**
+  String get negotiationEndQuestion;
+
+  /// No description provided for @negotiationEndHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُغلق المحادثة، ويظل عرضك الأصلي متاحًا للعميل حتى تسحبه.'**
+  String get negotiationEndHint;
+
+  /// No description provided for @negotiationEnded.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى التفاوض'**
+  String get negotiationEnded;
+
+  /// No description provided for @negotiationEndedHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجد آخر حالة لعرضك في «عروضي».'**
+  String get negotiationEndedHint;
+
+  /// No description provided for @proposeOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراح شروط أخرى'**
+  String get proposeOther;
+
+  /// No description provided for @proposeSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال الاقتراح'**
+  String get proposeSend;
+
+  /// No description provided for @proposeSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال اقتراحك.'**
+  String get proposeSent;
+
+  /// No description provided for @proposePriceBelowFee.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر لا يقل عن رسوم المشوار ({amount}).'**
+  String proposePriceBelowFee(String amount);
+
   /// No description provided for @chatTitle.
   ///
   /// In ar, this message translates to:
