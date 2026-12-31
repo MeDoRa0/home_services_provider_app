@@ -31,6 +31,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>لالتقاط الصور التي تضيفها إلى حسابك كفني.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>لاختيار الصور التي تضيفها إلى حسابك كفني.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

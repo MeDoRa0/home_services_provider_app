@@ -1,0 +1,155 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'provider_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class ProviderLocalizationsEn extends ProviderLocalizations {
+  ProviderLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get tabRequests => 'Requests';
+
+  @override
+  String get tabBookings => 'Bookings';
+
+  @override
+  String get tabWallet => 'Wallet';
+
+  @override
+  String get tabAccount => 'Account';
+
+  @override
+  String get comingSoon => 'This section is coming soon';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String registrationStep(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get registrationNext => 'Next';
+
+  @override
+  String get registrationBack => 'Back';
+
+  @override
+  String get registrationSend => 'Send for review';
+
+  @override
+  String get detailsTitle => 'Your details';
+
+  @override
+  String get detailsHint =>
+      'Customers see your name with your offers, and your bio on your profile.';
+
+  @override
+  String get nameLabel => 'Name';
+
+  @override
+  String get nameRequired => 'Enter your name.';
+
+  @override
+  String get bioLabel => 'About your work';
+
+  @override
+  String get bioHint =>
+      'For example: plumber with 10 years of experience in installation and repairs.';
+
+  @override
+  String get bioRequired => 'Write a few words about your work.';
+
+  @override
+  String get servicesTitle => 'Your services and areas';
+
+  @override
+  String get servicesHint => 'You only get requests that match your choices.';
+
+  @override
+  String get categoriesLabel => 'Services';
+
+  @override
+  String get categoriesRequired => 'Choose at least one service.';
+
+  @override
+  String get areasLabel => 'Work areas';
+
+  @override
+  String get areasRequired => 'Choose at least one area.';
+
+  @override
+  String get identityTitle => 'Photos of your ID card';
+
+  @override
+  String get identityHint =>
+      'The admin team uses them to review your account. Customers never see them.';
+
+  @override
+  String get identityWarning => 'Demo version, do not upload a real ID card';
+
+  @override
+  String get identityUseSample => 'Use a sample card';
+
+  @override
+  String get identityFront => 'Front of the card';
+
+  @override
+  String get identityBack => 'Back of the card';
+
+  @override
+  String get identityAddFront => 'Add the front photo';
+
+  @override
+  String get identityAddBack => 'Add the back photo';
+
+  @override
+  String get identityChangeFront => 'Change the front photo';
+
+  @override
+  String get identityChangeBack => 'Change the back photo';
+
+  @override
+  String get identityRequired =>
+      'Add photos of the front and the back of the card.';
+
+  @override
+  String get photoFromCamera => 'Camera';
+
+  @override
+  String get photoFromGallery => 'Gallery';
+
+  @override
+  String get photoFailed =>
+      'The photo could not be opened. Check that the app may use the camera and photos, or choose another photo.';
+
+  @override
+  String get pendingTitle => 'Your account is under review';
+
+  @override
+  String get pendingMessage =>
+      'The admin team has received your details. Matching requests will appear here once you are approved.';
+
+  @override
+  String get pendingRefresh => 'Refresh status';
+
+  @override
+  String get pendingStill => 'The review is not finished yet.';
+
+  @override
+  String get rejectedTitle => 'Your account was not approved';
+
+  @override
+  String get rejectedReason => 'Reason';
+
+  @override
+  String get rejectedMessage =>
+      'Edit your details and send them again. You will need to add both ID card photos again.';
+
+  @override
+  String get rejectedEdit => 'Edit and send again';
+}
