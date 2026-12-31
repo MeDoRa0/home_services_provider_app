@@ -22,9 +22,6 @@ class ProviderLocalizationsAr extends ProviderLocalizations {
   String get tabAccount => 'حسابي';
 
   @override
-  String get comingSoon => 'سيتاح هذا القسم قريبًا';
-
-  @override
   String get language => 'اللغة';
 
   @override
@@ -676,4 +673,44 @@ class ProviderLocalizationsAr extends ProviderLocalizations {
 
   @override
   String get arrivalConfirm => 'تأكيد الوصول';
+
+  @override
+  String get walletDebt => 'مديونية العمولة';
+
+  @override
+  String walletLimit(String limit) {
+    return 'الحد المسموح: $limit';
+  }
+
+  @override
+  String get walletHint =>
+      'تُضاف العمولة بعد كل حجز مكتمل. عند الوصول إلى الحد يتوقف إرسال العروض.';
+
+  @override
+  String get walletBlocked => 'إرسال العروض متوقف';
+
+  @override
+  String get walletBlockedHint =>
+      'سدد المديونية لإرسال عروض وتثبيت حجوزات جديدة.';
+
+  @override
+  String get walletSettle => 'سداد تجريبي';
+
+  @override
+  String get walletSettleHint => 'للعرض فقط: يصفّر المديونية ولا يدفع أي مال.';
+
+  @override
+  String get walletSettled => 'تم تصفير المديونية.';
+
+  @override
+  String get walletEntries => 'سجل الحركات';
+
+  @override
+  String get walletEntriesEmpty => 'لا توجد حركات بعد.';
+
+  @override
+  String get walletCommission => 'عمولة حجز مكتمل';
+
+  @override
+  String get walletSettlement => 'سداد تجريبي';
 }

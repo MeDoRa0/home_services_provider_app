@@ -122,12 +122,6 @@ abstract class ProviderLocalizations {
   /// **'حسابي'**
   String get tabAccount;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In ar, this message translates to:
-  /// **'سيتاح هذا القسم قريبًا'**
-  String get comingSoon;
-
   /// No description provided for @language.
   ///
   /// In ar, this message translates to:
@@ -1285,6 +1279,78 @@ abstract class ProviderLocalizations {
   /// In ar, this message translates to:
   /// **'تأكيد الوصول'**
   String get arrivalConfirm;
+
+  /// No description provided for @walletDebt.
+  ///
+  /// In ar, this message translates to:
+  /// **'مديونية العمولة'**
+  String get walletDebt;
+
+  /// No description provided for @walletLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد المسموح: {limit}'**
+  String walletLimit(String limit);
+
+  /// No description provided for @walletHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُضاف العمولة بعد كل حجز مكتمل. عند الوصول إلى الحد يتوقف إرسال العروض.'**
+  String get walletHint;
+
+  /// No description provided for @walletBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال العروض متوقف'**
+  String get walletBlocked;
+
+  /// No description provided for @walletBlockedHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'سدد المديونية لإرسال عروض وتثبيت حجوزات جديدة.'**
+  String get walletBlockedHint;
+
+  /// No description provided for @walletSettle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سداد تجريبي'**
+  String get walletSettle;
+
+  /// No description provided for @walletSettleHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'للعرض فقط: يصفّر المديونية ولا يدفع أي مال.'**
+  String get walletSettleHint;
+
+  /// No description provided for @walletSettled.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تصفير المديونية.'**
+  String get walletSettled;
+
+  /// No description provided for @walletEntries.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الحركات'**
+  String get walletEntries;
+
+  /// No description provided for @walletEntriesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حركات بعد.'**
+  String get walletEntriesEmpty;
+
+  /// No description provided for @walletCommission.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمولة حجز مكتمل'**
+  String get walletCommission;
+
+  /// No description provided for @walletSettlement.
+  ///
+  /// In ar, this message translates to:
+  /// **'سداد تجريبي'**
+  String get walletSettlement;
 }
 
 class _ProviderLocalizationsDelegate

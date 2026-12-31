@@ -4,7 +4,6 @@
   "tabBookings": "Bookings",
   "tabWallet": "Wallet",
   "tabAccount": "Account",
-  "comingSoon": "This section is coming soon",
   "language": "Language",
   "registrationStep": "Step {step} of {total}",
   "registrationNext": "Next",
@@ -197,5 +196,17 @@
   "arrivalCamera": "Camera that scans the code",
   "arrivalCode": "Arrival code (8 digits)",
   "arrivalCodeIncomplete": "Enter all eight digits.",
-  "arrivalConfirm": "Confirm arrival"
+  "arrivalConfirm": "Confirm arrival",
+  "walletDebt": "Commission you owe",
+  "walletLimit": "Limit: {limit}",
+  "walletHint": "The commission is added after every completed booking. At the limit you can no longer send offers.",
+  "walletBlocked": "Sending offers is stopped",
+  "walletBlockedHint": "Settle the debt to send offers and get new bookings.",
+  "walletSettle": "Demo settlement",
+  "walletSettleHint": "For the demo only: it clears the debt and pays no money.",
+  "walletSettled": "The debt was cleared.",
+  "walletEntries": "History",
+  "walletEntriesEmpty": "Nothing yet.",
+  "walletCommission": "Commission of a completed booking",
+  "walletSettlement": "Demo settlement"
 }

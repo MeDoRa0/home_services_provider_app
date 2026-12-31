@@ -4,7 +4,6 @@
   "tabBookings": "حجوزاتي",
   "tabWallet": "المحفظة",
   "tabAccount": "حسابي",
-  "comingSoon": "سيتاح هذا القسم قريبًا",
   "language": "اللغة",
   "registrationStep": "الخطوة {step} من {total}",
   "@registrationStep": {
@@ -289,5 +288,22 @@
   "arrivalCamera": "كاميرا مسح الكود",
   "arrivalCode": "كود الوصول (8 أرقام)",
   "arrivalCodeIncomplete": "اكتب الأرقام الثمانية كلها.",
-  "arrivalConfirm": "تأكيد الوصول"
+  "arrivalConfirm": "تأكيد الوصول",
+  "walletDebt": "مديونية العمولة",
+  "walletLimit": "الحد المسموح: {limit}",
+  "@walletLimit": {
+    "placeholders": {
+      "limit": { "type": "String" }
+    }
+  },
+  "walletHint": "تُضاف العمولة بعد كل حجز مكتمل. عند الوصول إلى الحد يتوقف إرسال العروض.",
+  "walletBlocked": "إرسال العروض متوقف",
+  "walletBlockedHint": "سدد المديونية لإرسال عروض وتثبيت حجوزات جديدة.",
+  "walletSettle": "سداد تجريبي",
+  "walletSettleHint": "للعرض فقط: يصفّر المديونية ولا يدفع أي مال.",
+  "walletSettled": "تم تصفير المديونية.",
+  "walletEntries": "سجل الحركات",
+  "walletEntriesEmpty": "لا توجد حركات بعد.",
+  "walletCommission": "عمولة حجز مكتمل",
+  "walletSettlement": "سداد تجريبي"
 }

@@ -22,9 +22,6 @@ class ProviderLocalizationsEn extends ProviderLocalizations {
   String get tabAccount => 'Account';
 
   @override
-  String get comingSoon => 'This section is coming soon';
-
-  @override
   String get language => 'Language';
 
   @override
@@ -683,4 +680,45 @@ class ProviderLocalizationsEn extends ProviderLocalizations {
 
   @override
   String get arrivalConfirm => 'Confirm arrival';
+
+  @override
+  String get walletDebt => 'Commission you owe';
+
+  @override
+  String walletLimit(String limit) {
+    return 'Limit: $limit';
+  }
+
+  @override
+  String get walletHint =>
+      'The commission is added after every completed booking. At the limit you can no longer send offers.';
+
+  @override
+  String get walletBlocked => 'Sending offers is stopped';
+
+  @override
+  String get walletBlockedHint =>
+      'Settle the debt to send offers and get new bookings.';
+
+  @override
+  String get walletSettle => 'Demo settlement';
+
+  @override
+  String get walletSettleHint =>
+      'For the demo only: it clears the debt and pays no money.';
+
+  @override
+  String get walletSettled => 'The debt was cleared.';
+
+  @override
+  String get walletEntries => 'History';
+
+  @override
+  String get walletEntriesEmpty => 'Nothing yet.';
+
+  @override
+  String get walletCommission => 'Commission of a completed booking';
+
+  @override
+  String get walletSettlement => 'Demo settlement';
 }

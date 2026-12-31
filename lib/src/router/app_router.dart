@@ -1,13 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../account/account_screen.dart';
 import '../bookings/arrival_screen.dart';
 import '../bookings/booking_chat_screen.dart';
 import '../bookings/booking_screen.dart';
 import '../bookings/bookings_screen.dart';
-import '../l10n/l10n.dart';
 import '../negotiations/negotiation_screen.dart';
 import '../negotiations/propose_screen.dart';
 import '../notifications/notifications_screen.dart';
@@ -17,8 +15,8 @@ import '../profile/edit_profile_screen.dart';
 import '../profile/preview_screen.dart';
 import '../requests/request_screen.dart';
 import '../requests/requests_screen.dart';
+import '../wallet/wallet_screen.dart';
 import 'app_shell.dart';
-import 'coming_soon_screen.dart';
 
 abstract final class AppRoutes {
   static const requests = '/';
@@ -79,10 +77,7 @@ final appRouterProvider = Provider.autoDispose<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.wallet,
-                builder: (_, _) => ComingSoonScreen(
-                  icon: Icons.account_balance_wallet_outlined,
-                  title: (context) => context.l10n.tabWallet,
-                ),
+                builder: (_, _) => const WalletScreen(),
               ),
             ],
           ),
