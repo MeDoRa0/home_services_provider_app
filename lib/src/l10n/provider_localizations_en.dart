@@ -721,4 +721,27 @@ class ProviderLocalizationsEn extends ProviderLocalizations {
 
   @override
   String get walletSettlement => 'Demo settlement';
+
+  @override
+  String get reviewsEmptyHint =>
+      'Customers can review you after a completed booking.';
+
+  @override
+  String get replyWrite => 'Reply to the review';
+
+  @override
+  String get replyLabel => 'Your reply';
+
+  @override
+  String get replyPublish => 'Publish reply';
+
+  @override
+  String get replyQuestion => 'Publish this reply?';
+
+  @override
+  String get replyFinal =>
+      'You have one reply that everyone can see. It cannot be changed or deleted after publishing.';
+
+  @override
+  String get replyPublished => 'Your reply was published.';
 }

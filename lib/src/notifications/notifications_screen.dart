@@ -35,8 +35,7 @@ class NotificationsScreen extends StatelessWidget {
       case NotificationType.debtLimitReached:
         context.go(AppRoutes.wallet);
       case NotificationType.reviewReceived:
-        // The reviews are a part of the public profile.
-        context.push(AppRoutes.preview);
+        context.push(AppRoutes.reviews);
       case NotificationType.accountVerified || NotificationType.accountRejected:
         context.go(AppRoutes.account);
       default:

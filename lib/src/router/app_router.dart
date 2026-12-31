@@ -15,6 +15,7 @@ import '../profile/edit_profile_screen.dart';
 import '../profile/preview_screen.dart';
 import '../requests/request_screen.dart';
 import '../requests/requests_screen.dart';
+import '../reviews/reviews_screen.dart';
 import '../wallet/wallet_screen.dart';
 import 'app_shell.dart';
 
@@ -29,6 +30,7 @@ abstract final class AppRoutes {
   static const editProfile = '/edit-profile';
   static const portfolio = '/portfolio';
   static const preview = '/preview';
+  static const reviews = '/reviews';
 
   static String request(String id) => '/request/$id';
 
@@ -143,6 +145,10 @@ final appRouterProvider = Provider.autoDispose<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.preview,
         builder: (_, _) => const PreviewScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.reviews,
+        builder: (_, _) => const ReviewsScreen(),
       ),
     ],
   );

@@ -305,5 +305,12 @@
   "walletEntries": "سجل الحركات",
   "walletEntriesEmpty": "لا توجد حركات بعد.",
   "walletCommission": "عمولة حجز مكتمل",
-  "walletSettlement": "سداد تجريبي"
+  "walletSettlement": "سداد تجريبي",
+  "reviewsEmptyHint": "يستطيع العميل تقييمك بعد اكتمال الحجز.",
+  "replyWrite": "الرد على التقييم",
+  "replyLabel": "ردك",
+  "replyPublish": "نشر الرد",
+  "replyQuestion": "نشر هذا الرد؟",
+  "replyFinal": "لك رد واحد يراه الجميع، ولا يمكن تعديله أو حذفه بعد النشر.",
+  "replyPublished": "تم نشر ردك."
 }

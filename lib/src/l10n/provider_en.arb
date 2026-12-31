@@ -208,5 +208,12 @@
   "walletEntries": "History",
   "walletEntriesEmpty": "Nothing yet.",
   "walletCommission": "Commission of a completed booking",
-  "walletSettlement": "Demo settlement"
+  "walletSettlement": "Demo settlement",
+  "reviewsEmptyHint": "Customers can review you after a completed booking.",
+  "replyWrite": "Reply to the review",
+  "replyLabel": "Your reply",
+  "replyPublish": "Publish reply",
+  "replyQuestion": "Publish this reply?",
+  "replyFinal": "You have one reply that everyone can see. It cannot be changed or deleted after publishing.",
+  "replyPublished": "Your reply was published."
 }

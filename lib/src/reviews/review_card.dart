@@ -5,9 +5,12 @@ import '../l10n/l10n.dart';
 
 /// A review and the provider's reply. It does not say who wrote it.
 class ReviewCard extends StatelessWidget {
-  const ReviewCard({super.key, required this.review});
+  const ReviewCard({super.key, required this.review, this.onReply});
 
   final Review review;
+
+  /// Null when the provider cannot reply, or already did.
+  final VoidCallback? onReply;
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +51,12 @@ class ReviewCard extends StatelessWidget {
           if (comment != null)
             Text(comment, textDirection: directionOf(comment)),
           if (reply != null) _Reply(text: reply),
+          if (onReply != null)
+            TextButton.icon(
+              onPressed: onReply,
+              icon: const Icon(Icons.reply),
+              label: Text(l10n.replyWrite),
+            ),
         ],
       ),
     );

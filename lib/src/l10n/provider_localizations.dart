@@ -1351,6 +1351,48 @@ abstract class ProviderLocalizations {
   /// In ar, this message translates to:
   /// **'سداد تجريبي'**
   String get walletSettlement;
+
+  /// No description provided for @reviewsEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يستطيع العميل تقييمك بعد اكتمال الحجز.'**
+  String get reviewsEmptyHint;
+
+  /// No description provided for @replyWrite.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرد على التقييم'**
+  String get replyWrite;
+
+  /// No description provided for @replyLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ردك'**
+  String get replyLabel;
+
+  /// No description provided for @replyPublish.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر الرد'**
+  String get replyPublish;
+
+  /// No description provided for @replyQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر هذا الرد؟'**
+  String get replyQuestion;
+
+  /// No description provided for @replyFinal.
+  ///
+  /// In ar, this message translates to:
+  /// **'لك رد واحد يراه الجميع، ولا يمكن تعديله أو حذفه بعد النشر.'**
+  String get replyFinal;
+
+  /// No description provided for @replyPublished.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نشر ردك.'**
+  String get replyPublished;
 }
 
 class _ProviderLocalizationsDelegate

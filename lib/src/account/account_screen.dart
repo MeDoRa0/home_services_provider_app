@@ -62,6 +62,8 @@ class AccountScreen extends ConsumerWidget {
                   AppRoutes.portfolio,
                 ),
                 const Divider(height: 1),
+                link(Icons.star_outline, l10n.reviewsTitle, AppRoutes.reviews),
+                const Divider(height: 1),
                 link(
                   Icons.visibility_outlined,
                   l10n.previewTitle,

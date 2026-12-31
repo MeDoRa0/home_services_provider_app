@@ -713,4 +713,26 @@ class ProviderLocalizationsAr extends ProviderLocalizations {
 
   @override
   String get walletSettlement => 'سداد تجريبي';
+
+  @override
+  String get reviewsEmptyHint => 'يستطيع العميل تقييمك بعد اكتمال الحجز.';
+
+  @override
+  String get replyWrite => 'الرد على التقييم';
+
+  @override
+  String get replyLabel => 'ردك';
+
+  @override
+  String get replyPublish => 'نشر الرد';
+
+  @override
+  String get replyQuestion => 'نشر هذا الرد؟';
+
+  @override
+  String get replyFinal =>
+      'لك رد واحد يراه الجميع، ولا يمكن تعديله أو حذفه بعد النشر.';
+
+  @override
+  String get replyPublished => 'تم نشر ردك.';
 }
