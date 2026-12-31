@@ -152,4 +152,106 @@ class ProviderLocalizationsEn extends ProviderLocalizations {
 
   @override
   String get rejectedEdit => 'Edit and send again';
+
+  @override
+  String get keep => 'Go back';
+
+  @override
+  String get listSeparator => ', ';
+
+  @override
+  String get profileEdit => 'Edit profile';
+
+  @override
+  String get profileSave => 'Save changes';
+
+  @override
+  String get profileSaved => 'Your changes are saved.';
+
+  @override
+  String get portfolioTitle => 'Photos of work';
+
+  @override
+  String portfolioCount(int count, int limit) {
+    return '$count of $limit';
+  }
+
+  @override
+  String get portfolioEmpty => 'No photos yet';
+
+  @override
+  String get portfolioEmptyHint =>
+      'Photos of your work help customers choose your offer.';
+
+  @override
+  String get portfolioFull =>
+      'You have reached the maximum number of photos. Delete one to add another.';
+
+  @override
+  String get portfolioAdd => 'Add a photo';
+
+  @override
+  String get portfolioDelete => 'Delete photo';
+
+  @override
+  String get portfolioDeleteQuestion => 'Delete this photo from your profile?';
+
+  @override
+  String get portfolioDeleteConfirm => 'Delete';
+
+  @override
+  String get previewTitle => 'Preview my profile';
+
+  @override
+  String get previewHint => 'This is how customers see your profile.';
+
+  @override
+  String get providerNew => 'New';
+
+  @override
+  String providerReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+      zero: 'No reviews yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String providerCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count completed requests',
+      one: '1 completed request',
+      zero: 'No completed requests yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get providerAbout => 'About';
+
+  @override
+  String get reviewsTitle => 'Reviews';
+
+  @override
+  String get reviewQuality => 'Quality of work';
+
+  @override
+  String get reviewPunctuality => 'Punctuality';
+
+  @override
+  String get reviewProfessionalism => 'Professionalism';
+
+  @override
+  String reviewStars(String label, int stars) {
+    return '$label: $stars/5';
+  }
+
+  @override
+  String get reviewReply => 'The provider\'s reply';
 }

@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../account/account_screen.dart';
 import '../l10n/l10n.dart';
+import '../portfolio/portfolio_screen.dart';
+import '../profile/edit_profile_screen.dart';
+import '../profile/preview_screen.dart';
 import 'app_shell.dart';
 import 'coming_soon_screen.dart';
 
@@ -12,6 +15,11 @@ abstract final class AppRoutes {
   static const bookings = '/bookings';
   static const wallet = '/wallet';
   static const account = '/account';
+
+  // Outside the shell, so these cover the tabs.
+  static const editProfile = '/edit-profile';
+  static const portfolio = '/portfolio';
+  static const preview = '/preview';
 }
 
 /// Lives as long as one signed-in session, so every login starts at the
@@ -64,6 +72,18 @@ final appRouterProvider = Provider.autoDispose<GoRouter>((ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.editProfile,
+        builder: (_, _) => const EditProfileScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.portfolio,
+        builder: (_, _) => const PortfolioScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.preview,
+        builder: (_, _) => const PreviewScreen(),
       ),
     ],
   );

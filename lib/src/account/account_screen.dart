@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 import '../l10n/l10n.dart';
+import '../router/app_router.dart';
 import 'own_account.dart';
 
 class AccountScreen extends ConsumerWidget {
@@ -13,6 +15,12 @@ class AccountScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final profile = ref.watch(ownAccountProvider).value?.profile;
     final phone = profile?.phone;
+    Widget link(IconData icon, String title, String route) => ListTile(
+      leading: Icon(icon),
+      title: Text(title),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => context.push(route),
+    );
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tabAccount)),
@@ -36,6 +44,24 @@ class AccountScreen extends ConsumerWidget {
                             textDirection: TextDirection.ltr,
                           ),
                         ),
+                ),
+                const Divider(height: 1),
+                link(
+                  Icons.edit_outlined,
+                  l10n.profileEdit,
+                  AppRoutes.editProfile,
+                ),
+                const Divider(height: 1),
+                link(
+                  Icons.photo_library_outlined,
+                  l10n.portfolioTitle,
+                  AppRoutes.portfolio,
+                ),
+                const Divider(height: 1),
+                link(
+                  Icons.visibility_outlined,
+                  l10n.previewTitle,
+                  AppRoutes.preview,
                 ),
                 const Divider(height: 1),
                 ListTile(

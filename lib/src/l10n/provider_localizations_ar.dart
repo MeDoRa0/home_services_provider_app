@@ -149,4 +149,111 @@ class ProviderLocalizationsAr extends ProviderLocalizations {
 
   @override
   String get rejectedEdit => 'تعديل البيانات وإعادة الإرسال';
+
+  @override
+  String get keep => 'رجوع';
+
+  @override
+  String get listSeparator => '، ';
+
+  @override
+  String get profileEdit => 'تعديل الملف';
+
+  @override
+  String get profileSave => 'حفظ التعديلات';
+
+  @override
+  String get profileSaved => 'تم حفظ التعديلات.';
+
+  @override
+  String get portfolioTitle => 'صور الأعمال';
+
+  @override
+  String portfolioCount(int count, int limit) {
+    return '$count من $limit';
+  }
+
+  @override
+  String get portfolioEmpty => 'لم تضف صورًا بعد';
+
+  @override
+  String get portfolioEmptyHint => 'صور شغلك تساعد العملاء على اختيار عرضك.';
+
+  @override
+  String get portfolioFull =>
+      'وصلت إلى الحد الأقصى من الصور. احذف صورة لإضافة صورة جديدة.';
+
+  @override
+  String get portfolioAdd => 'إضافة صورة';
+
+  @override
+  String get portfolioDelete => 'حذف الصورة';
+
+  @override
+  String get portfolioDeleteQuestion => 'حذف هذه الصورة من ملفك؟';
+
+  @override
+  String get portfolioDeleteConfirm => 'حذف';
+
+  @override
+  String get previewTitle => 'معاينة ملفي';
+
+  @override
+  String get previewHint => 'هكذا يظهر ملفك للعملاء.';
+
+  @override
+  String get providerNew => 'جديد';
+
+  @override
+  String providerReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تقييم',
+      many: '$count تقييمًا',
+      few: '$count تقييمات',
+      two: 'تقييمان',
+      one: 'تقييم واحد',
+      zero: 'لا توجد تقييمات بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String providerCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طلب مكتمل',
+      many: '$count طلبًا مكتملًا',
+      few: '$count طلبات مكتملة',
+      two: 'طلبان مكتملان',
+      one: 'طلب مكتمل واحد',
+      zero: 'لا توجد طلبات مكتملة بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get providerAbout => 'نبذة';
+
+  @override
+  String get reviewsTitle => 'التقييمات';
+
+  @override
+  String get reviewQuality => 'جودة الشغل';
+
+  @override
+  String get reviewPunctuality => 'الالتزام بالموعد';
+
+  @override
+  String get reviewProfessionalism => 'أسلوب التعامل';
+
+  @override
+  String reviewStars(String label, int stars) {
+    return '$label: $stars/5';
+  }
+
+  @override
+  String get reviewReply => 'رد الفني';
 }

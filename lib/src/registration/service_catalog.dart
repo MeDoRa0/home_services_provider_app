@@ -18,3 +18,10 @@ final serviceCatalogProvider = FutureProvider.autoDispose<ServiceCatalog>((
   return (categories: await categories, areas: await areas);
   // The error view has its own retry button.
 }, retry: (_, _) => null);
+
+/// The [ids] that are still in [active]. The database refuses a category or an
+/// area that was closed since the provider chose it.
+Set<String> stillActive(List<String> ids, List<CatalogItem> active) => {
+  for (final item in active)
+    if (ids.contains(item.id)) item.id,
+};

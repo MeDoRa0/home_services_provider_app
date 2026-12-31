@@ -54,6 +54,22 @@ class OwnAccountController extends AsyncNotifier<OwnAccount> {
       // status is out of date.
       if (failure.code != 'INVALID_TRANSITION') rethrow;
     }
+    await _reload();
+  }
+
+  /// Changes the profile of a verified provider. Throws like [register].
+  Future<void> updateProfile({
+    required String bio,
+    required List<String> categoryIds,
+    required List<String> areaIds,
+  }) async {
+    await ref
+        .read(providerAccountRepositoryProvider)
+        .update(bio: bio, categoryIds: categoryIds, areaIds: areaIds);
+    await _reload();
+  }
+
+  Future<void> _reload() async {
     if (!ref.mounted) return;
     ref.invalidateSelf();
     await future;

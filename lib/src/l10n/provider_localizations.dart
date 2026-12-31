@@ -367,6 +367,162 @@ abstract class ProviderLocalizations {
   /// In ar, this message translates to:
   /// **'تعديل البيانات وإعادة الإرسال'**
   String get rejectedEdit;
+
+  /// No description provided for @keep.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get keep;
+
+  /// No description provided for @listSeparator.
+  ///
+  /// In ar, this message translates to:
+  /// **'، '**
+  String get listSeparator;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الملف'**
+  String get profileEdit;
+
+  /// No description provided for @profileSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ التعديلات'**
+  String get profileSave;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ التعديلات.'**
+  String get profileSaved;
+
+  /// No description provided for @portfolioTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صور الأعمال'**
+  String get portfolioTitle;
+
+  /// No description provided for @portfolioCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} من {limit}'**
+  String portfolioCount(int count, int limit);
+
+  /// No description provided for @portfolioEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تضف صورًا بعد'**
+  String get portfolioEmpty;
+
+  /// No description provided for @portfolioEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'صور شغلك تساعد العملاء على اختيار عرضك.'**
+  String get portfolioEmptyHint;
+
+  /// No description provided for @portfolioFull.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت إلى الحد الأقصى من الصور. احذف صورة لإضافة صورة جديدة.'**
+  String get portfolioFull;
+
+  /// No description provided for @portfolioAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة صورة'**
+  String get portfolioAdd;
+
+  /// No description provided for @portfolioDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الصورة'**
+  String get portfolioDelete;
+
+  /// No description provided for @portfolioDeleteQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف هذه الصورة من ملفك؟'**
+  String get portfolioDeleteQuestion;
+
+  /// No description provided for @portfolioDeleteConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get portfolioDeleteConfirm;
+
+  /// No description provided for @previewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة ملفي'**
+  String get previewTitle;
+
+  /// No description provided for @previewHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'هكذا يظهر ملفك للعملاء.'**
+  String get previewHint;
+
+  /// No description provided for @providerNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'جديد'**
+  String get providerNew;
+
+  /// No description provided for @providerReviews.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا توجد تقييمات بعد} =1{تقييم واحد} =2{تقييمان} few{{count} تقييمات} many{{count} تقييمًا} other{{count} تقييم}}'**
+  String providerReviews(int count);
+
+  /// No description provided for @providerCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا توجد طلبات مكتملة بعد} =1{طلب مكتمل واحد} =2{طلبان مكتملان} few{{count} طلبات مكتملة} many{{count} طلبًا مكتملًا} other{{count} طلب مكتمل}}'**
+  String providerCompleted(int count);
+
+  /// No description provided for @providerAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبذة'**
+  String get providerAbout;
+
+  /// No description provided for @reviewsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييمات'**
+  String get reviewsTitle;
+
+  /// No description provided for @reviewQuality.
+  ///
+  /// In ar, this message translates to:
+  /// **'جودة الشغل'**
+  String get reviewQuality;
+
+  /// No description provided for @reviewPunctuality.
+  ///
+  /// In ar, this message translates to:
+  /// **'الالتزام بالموعد'**
+  String get reviewPunctuality;
+
+  /// No description provided for @reviewProfessionalism.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسلوب التعامل'**
+  String get reviewProfessionalism;
+
+  /// No description provided for @reviewStars.
+  ///
+  /// In ar, this message translates to:
+  /// **'{label}: {stars}/5'**
+  String reviewStars(String label, int stars);
+
+  /// No description provided for @reviewReply.
+  ///
+  /// In ar, this message translates to:
+  /// **'رد الفني'**
+  String get reviewReply;
 }
 
 class _ProviderLocalizationsDelegate

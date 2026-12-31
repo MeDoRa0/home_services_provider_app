@@ -14,11 +14,14 @@ class CatalogChips extends StatelessWidget {
   final String label;
   final List<CatalogItem> items;
   final Set<String> selectedIds;
-  final ValueChanged<Set<String>> onChanged;
+
+  /// Null disables the chips.
+  final ValueChanged<Set<String>>? onChanged;
 
   @override
   Widget build(BuildContext context) {
     final locale = Localizations.localeOf(context);
+    final onChanged = this.onChanged;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -31,11 +34,13 @@ class CatalogChips extends StatelessWidget {
               FilterChip(
                 label: Text(item.nameIn(locale)),
                 selected: selectedIds.contains(item.id),
-                onSelected: (isSelected) => onChanged(
-                  isSelected
-                      ? {...selectedIds, item.id}
-                      : selectedIds.difference({item.id}),
-                ),
+                onSelected: onChanged == null
+                    ? null
+                    : (isSelected) => onChanged(
+                        isSelected
+                            ? {...selectedIds, item.id}
+                            : selectedIds.difference({item.id}),
+                      ),
               ),
           ],
         ),

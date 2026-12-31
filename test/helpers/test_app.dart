@@ -103,6 +103,8 @@ class TestApp {
     areas: [maadi, zamalek],
   );
   final photos = FakePhotoPicker();
+  final directory = FakeProviderDirectoryRepository();
+  final reviews = FakeReviewRepository();
 
   Future<void> pump(
     WidgetTester tester, {
@@ -115,6 +117,8 @@ class TestApp {
         providerAccountRepositoryProvider.overrideWithValue(account),
         catalogRepositoryProvider.overrideWithValue(catalog),
         photoPickerProvider.overrideWithValue(photos),
+        providerDirectoryRepositoryProvider.overrideWithValue(directory),
+        reviewRepositoryProvider.overrideWithValue(reviews),
         localeProvider.overrideWithBuild((_, _) => locale),
       ],
       child: const ProviderApp(

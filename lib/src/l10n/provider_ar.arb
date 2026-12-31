@@ -50,5 +50,53 @@
   "rejectedTitle": "لم تتم الموافقة على حسابك",
   "rejectedReason": "السبب",
   "rejectedMessage": "عدّل بياناتك وأعد إرسالها. ستحتاج إلى إضافة صورتي البطاقة من جديد.",
-  "rejectedEdit": "تعديل البيانات وإعادة الإرسال"
+  "rejectedEdit": "تعديل البيانات وإعادة الإرسال",
+  "keep": "رجوع",
+  "listSeparator": "، ",
+  "profileEdit": "تعديل الملف",
+  "profileSave": "حفظ التعديلات",
+  "profileSaved": "تم حفظ التعديلات.",
+  "portfolioTitle": "صور الأعمال",
+  "portfolioCount": "{count} من {limit}",
+  "@portfolioCount": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "limit": { "type": "int" }
+    }
+  },
+  "portfolioEmpty": "لم تضف صورًا بعد",
+  "portfolioEmptyHint": "صور شغلك تساعد العملاء على اختيار عرضك.",
+  "portfolioFull": "وصلت إلى الحد الأقصى من الصور. احذف صورة لإضافة صورة جديدة.",
+  "portfolioAdd": "إضافة صورة",
+  "portfolioDelete": "حذف الصورة",
+  "portfolioDeleteQuestion": "حذف هذه الصورة من ملفك؟",
+  "portfolioDeleteConfirm": "حذف",
+  "previewTitle": "معاينة ملفي",
+  "previewHint": "هكذا يظهر ملفك للعملاء.",
+  "providerNew": "جديد",
+  "providerReviews": "{count, plural, =0{لا توجد تقييمات بعد} =1{تقييم واحد} =2{تقييمان} few{{count} تقييمات} many{{count} تقييمًا} other{{count} تقييم}}",
+  "@providerReviews": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "providerCompleted": "{count, plural, =0{لا توجد طلبات مكتملة بعد} =1{طلب مكتمل واحد} =2{طلبان مكتملان} few{{count} طلبات مكتملة} many{{count} طلبًا مكتملًا} other{{count} طلب مكتمل}}",
+  "@providerCompleted": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "providerAbout": "نبذة",
+  "reviewsTitle": "التقييمات",
+  "reviewQuality": "جودة الشغل",
+  "reviewPunctuality": "الالتزام بالموعد",
+  "reviewProfessionalism": "أسلوب التعامل",
+  "reviewStars": "{label}: {stars}/5",
+  "@reviewStars": {
+    "placeholders": {
+      "label": { "type": "String" },
+      "stars": { "type": "int" }
+    }
+  },
+  "reviewReply": "رد الفني"
 }

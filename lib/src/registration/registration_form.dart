@@ -6,13 +6,13 @@ import 'package:shared/shared.dart';
 import '../account/own_account.dart';
 import '../l10n/l10n.dart';
 import '../widgets/async_view.dart';
+import 'bio_field.dart';
 import 'catalog_chips.dart';
 import 'identity_photos.dart';
 import 'service_catalog.dart';
 
-/// The longest texts the database accepts.
+/// The longest name the database accepts.
 const _maxNameLength = 80;
-const _maxBioLength = 1000;
 
 /// Registers a provider in three steps. It starts with what the account
 /// already has: the name of a customer, or everything that was sent before a
@@ -58,12 +58,12 @@ class _StepsState extends ConsumerState<_Steps> {
     text: widget.account.profile?.fullName,
   );
   late final _bio = TextEditingController(text: widget.account.provider?.bio);
-  late Set<String> _categoryIds = _stillActive(
-    widget.account.provider?.categoryIds,
+  late Set<String> _categoryIds = stillActive(
+    widget.account.provider?.categoryIds ?? const [],
     widget.catalog.categories,
   );
-  late Set<String> _areaIds = _stillActive(
-    widget.account.provider?.areaIds,
+  late Set<String> _areaIds = stillActive(
+    widget.account.provider?.areaIds ?? const [],
     widget.catalog.areas,
   );
   IdentityPhotos _photos = (front: null, back: null);
@@ -71,15 +71,6 @@ class _StepsState extends ConsumerState<_Steps> {
   bool _showErrors = false;
   bool _isSending = false;
   DataFailure? _failure;
-
-  /// The database refuses a category or an area that was closed since.
-  static Set<String> _stillActive(
-    List<String>? ids,
-    List<CatalogItem> active,
-  ) => {
-    for (final item in active)
-      if (ids != null && ids.contains(item.id)) item.id,
-  };
 
   static bool _isBlank(TextEditingController field) =>
       field.text.trim().isEmpty;
@@ -242,8 +233,6 @@ class _StepsState extends ConsumerState<_Steps> {
 
   Widget _buildDetails() {
     final l10n = context.l10n;
-    String? errorIfBlank(TextEditingController field, String message) =>
-        _showErrors && _isBlank(field) ? message : null;
     return Column(
       children: [
         AppTextField(
@@ -252,17 +241,10 @@ class _StepsState extends ConsumerState<_Steps> {
           keyboardType: TextInputType.name,
           autofillHints: const [AutofillHints.name],
           inputFormatters: [LengthLimitingTextInputFormatter(_maxNameLength)],
-          errorText: errorIfBlank(_name, l10n.nameRequired),
+          errorText: _showErrors && _isBlank(_name) ? l10n.nameRequired : null,
         ),
         const SizedBox(height: AppSpacing.md),
-        AppTextField(
-          label: l10n.bioLabel,
-          hint: l10n.bioHint,
-          controller: _bio,
-          maxLines: 5,
-          inputFormatters: [LengthLimitingTextInputFormatter(_maxBioLength)],
-          errorText: errorIfBlank(_bio, l10n.bioRequired),
-        ),
+        BioField(controller: _bio, showError: _showErrors && _isBlank(_bio)),
       ],
     );
   }
