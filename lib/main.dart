@@ -2,9 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-import 'src/account/account_gate.dart';
-import 'src/l10n/provider_localizations.dart';
-import 'src/router/app_router.dart';
+import 'routing/app_router.dart';
+import 'ui/core/l10n/provider_localizations.dart';
+import 'ui/features/account/views/account_gate.dart';
 
 Future<void> main() => runBytkTamamApp(
   config: AppConfig.fromEnvironment,

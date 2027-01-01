@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:provider_app/src/l10n/provider_localizations.dart';
+import 'package:provider_app/ui/core/l10n/provider_localizations.dart';
 import 'package:shared/shared.dart';
 
 import 'helpers/test_app.dart';

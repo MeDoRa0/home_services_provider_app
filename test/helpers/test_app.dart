@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider_app/main.dart';
-import 'package:provider_app/src/bookings/code_scanner.dart';
-import 'package:provider_app/src/data/clock.dart';
-import 'package:provider_app/src/l10n/provider_localizations.dart';
-import 'package:provider_app/src/maps/map_link.dart';
+import 'package:provider_app/ui/features/bookings/views/code_scanner.dart';
+import 'package:provider_app/data/services/clock.dart';
+import 'package:provider_app/ui/core/l10n/provider_localizations.dart';
+import 'package:provider_app/data/services/map_link.dart';
 
-import 'package:provider_app/src/photos/photo_picker.dart';
+import 'package:provider_app/data/services/photo_picker.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/testing.dart';
 
