@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A house with a check mark. Launchers mask it, so it stays inside the safe circle. It is also the logo of the launch screen. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M50.62,33.12Q54.00,30.15 57.39,33.10L63.00,37.98L63.00,35.55Q63.00,34.20 64.35,34.20L67.95,34.20Q69.30,34.20 69.30,35.55L69.30,43.56L78.39,51.56Q80.55,53.46 77.67,53.46L73.80,53.46Q72.90,53.46 72.90,54.36L72.90,71.10Q72.90,76.50 67.50,76.50L40.50,76.50Q35.10,76.50 35.10,71.10L35.10,54.36Q35.10,53.46 34.20,53.46L30.33,53.46Q27.45,53.46 29.61,51.56ZM46.94,56.56L51.22,60.85L61.89,49.44A3.38,3.38 0 0 1 66.81,54.06L53.76,68.01A3.38,3.38 0 0 1 48.91,68.09L42.16,61.34A3.38,3.38 0 0 1 46.94,56.56Z" />
+</vector>
