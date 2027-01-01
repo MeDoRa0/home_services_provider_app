@@ -1,5 +1,6 @@
 {
   "@@locale": "en",
+  "appName": "bytktmam pro",
   "tabRequests": "Requests",
   "tabBookings": "Bookings",
   "tabWallet": "Wallet",

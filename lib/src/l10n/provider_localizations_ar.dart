@@ -10,6 +10,9 @@ class ProviderLocalizationsAr extends ProviderLocalizations {
   ProviderLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get appName => 'bytktmam pro';
+
+  @override
   String get tabRequests => 'الطلبات';
 
   @override

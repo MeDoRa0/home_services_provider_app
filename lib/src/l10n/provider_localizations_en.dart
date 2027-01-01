@@ -10,6 +10,9 @@ class ProviderLocalizationsEn extends ProviderLocalizations {
   ProviderLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get appName => 'bytktmam pro';
+
+  @override
   String get tabRequests => 'Requests';
 
   @override

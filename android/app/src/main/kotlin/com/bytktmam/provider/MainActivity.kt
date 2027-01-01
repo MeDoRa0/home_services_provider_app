@@ -1,4 +1,4 @@
-package com.bytktamam.provider
+package com.bytktmam.provider
 
 import io.flutter.embedding.android.FlutterActivity
 

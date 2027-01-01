@@ -98,6 +98,12 @@ abstract class ProviderLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @appName.
+  ///
+  /// In ar, this message translates to:
+  /// **'bytktmam pro'**
+  String get appName;
+
   /// No description provided for @tabRequests.
   ///
   /// In ar, this message translates to:

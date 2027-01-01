@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.bytktamam.provider"
+    namespace = "com.bytktmam.provider"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.bytktamam.provider"
+        applicationId = "com.bytktmam.provider"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

@@ -19,7 +19,7 @@ void main() {
     ) async {
       app.auth.isSignedIn = false;
       await app.pump(tester);
-      final name = find.text(appName);
+      final name = find.text(ar.appName);
       expect(name, findsOneWidget);
       expect(Directionality.of(tester.element(name)), TextDirection.rtl);
       expect(find.byType(NavigationBar), findsNothing);
@@ -44,6 +44,17 @@ void main() {
       expect(find.text(ar.detailsTitle), findsOneWidget);
       expect(find.text('علي'), findsOneWidget);
     });
+
+    for (final language in ['ar', 'en']) {
+      testWidgets('the app is called bytktmam pro in $language', (
+        tester,
+      ) async {
+        app.auth.isSignedIn = false;
+        await app.pump(tester, locale: Locale(language));
+        expect(find.text('bytktmam pro'), findsOneWidget);
+        expect(tester.widget<Title>(find.byType(Title)).title, 'bytktmam pro');
+      });
+    }
   });
 
   group('the status of the account decides the screen', () {
